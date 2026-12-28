@@ -32,6 +32,7 @@ import { contactSchema } from "@/lib/contact-schema";
 import { handleCardSpotlight } from "@/lib/spotlight";
 import { ScrollyCanvas } from "./ScrollyCanvas";
 import { Projects } from "./Projects";
+import { PointerEffects } from "./PointerEffects";
 
 const navItems = [
   ["Intro", "home"],
@@ -297,6 +298,7 @@ export default function Portfolio() {
 
   return (
     <main className="min-h-screen bg-[#121212] text-zinc-100 selection:bg-violet-500/30 selection:text-white">
+      <PointerEffects />
       {/* Top Floating Glass Navbar */}
       <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.06] bg-[#121212]/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-[min(1220px,calc(100%-2.5rem))] items-center justify-between gap-6">
@@ -940,13 +942,15 @@ export default function Portfolio() {
               </label>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <Button
-                  type="submit"
-                  disabled={sending}
-                  className="rounded-full bg-white px-6 py-2.5 text-xs font-semibold text-[#121212] hover:bg-zinc-200"
-                >
-                  Send message <Send className="ml-1.5 h-3.5 w-3.5" />
-                </Button>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}>
+                  <Button
+                    type="submit"
+                    disabled={sending}
+                    className="rounded-full bg-white px-6 py-2.5 text-xs font-semibold text-[#121212] hover:bg-zinc-200"
+                  >
+                    Send message <Send className="ml-1.5 h-3.5 w-3.5" />
+                  </Button>
+                </motion.div>
                 <span className="font-mono text-[10px] text-zinc-500">
                   Opens in your email client
                 </span>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -460,6 +460,7 @@ export function Projects() {
             <motion.article
               key={project.id}
               onMouseMove={handleCardSpotlight}
+              whileTap={{ scale: 0.99 }}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
@@ -690,14 +691,36 @@ export function Projects() {
                     )}
                   </div>
 
-                  {/* Viewport Content */}
+                  {/* Viewport Content with Horizontal Drag/Swipe Gesture */}
                   {activeProject.screens && activeProject.screens[activeScreenIdx] && (
-                    <div className="flex max-h-[260px] items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(167,139,250,0.12),transparent_70%)] p-3 sm:max-h-[380px] sm:p-4">
-                      <img
-                        src={activeProject.screens[activeScreenIdx].src}
-                        alt={activeProject.screens[activeScreenIdx].label}
-                        className="max-h-[235px] w-auto rounded-lg border border-white/15 object-contain shadow-[0_20px_50px_rgba(0,0,0,0.85)] sm:max-h-[340px]"
-                      />
+                    <div className="relative flex max-h-[260px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(167,139,250,0.12),transparent_70%)] p-3 sm:max-h-[380px] sm:p-4">
+                      <AnimatePresence mode="wait">
+                        <motion.img
+                          key={activeProject.screens[activeScreenIdx].src}
+                          src={activeProject.screens[activeScreenIdx].src}
+                          alt={activeProject.screens[activeScreenIdx].label}
+                          drag="x"
+                          dragConstraints={{ left: 0, right: 0 }}
+                          dragElastic={0.25}
+                          onDragEnd={(_, info) => {
+                            const screens = activeProject.screens;
+                            if (!screens || screens.length < 2) return;
+                            if (info.offset.x < -45) {
+                              setActiveScreenIdx((i) => (i + 1) % screens.length);
+                            } else if (info.offset.x > 45) {
+                              setActiveScreenIdx((i) => (i - 1 + screens.length) % screens.length);
+                            }
+                          }}
+                          initial={{ opacity: 0, scale: 0.96, y: 6 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          exit={{ opacity: 0, scale: 0.96, y: -6 }}
+                          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                          className="max-h-[235px] w-auto cursor-grab rounded-lg border border-white/15 object-contain shadow-[0_20px_50px_rgba(0,0,0,0.85)] active:cursor-grabbing sm:max-h-[340px]"
+                        />
+                      </AnimatePresence>
+                      <span className="pointer-events-none absolute bottom-2 right-3 font-mono text-[8.5px] tracking-wider text-zinc-500">
+                        DRAG / SWIPE
+                      </span>
                     </div>
                   )}
 

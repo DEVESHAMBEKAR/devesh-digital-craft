@@ -182,15 +182,20 @@ export function Overlay({
 
       {/* Center Scroll Cue */}
       <div className="relative mx-auto flex w-full max-w-7xl items-end justify-center">
-        <motion.div
+        <motion.button
+          type="button"
           style={{ opacity: cueOpacity }}
-          className="pointer-events-none flex flex-col items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-zinc-400 uppercase"
+          whileHover={{ scale: 1.06, y: -1 }}
+          whileTap={{ scale: 0.94 }}
+          onClick={() => window.scrollBy({ top: window.innerHeight * 1.15, behavior: "smooth" })}
+          aria-label="Scroll to experience scrollytelling sequence"
+          className="pointer-events-auto flex flex-col items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-zinc-400 uppercase transition-colors hover:text-zinc-200"
         >
           <span className="hidden sm:inline">Scroll to experience</span>
           <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-black/50 backdrop-blur-md">
             <ArrowDown className="h-3.5 w-3.5 animate-bounce text-violet-300" />
           </span>
-        </motion.div>
+        </motion.button>
       </div>
 
       {/* Vertical Progress Track with Live Frame Index & Kinetic Tick Marks */}

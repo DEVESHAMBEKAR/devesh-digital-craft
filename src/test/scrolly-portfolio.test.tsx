@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { ScrollyCanvas } from "@/components/ScrollyCanvas";
 import { Projects } from "@/components/Projects";
+import { PointerEffects } from "@/components/PointerEffects";
 
 beforeAll(() => {
   (globalThis as Record<string, unknown>)["IS_REACT_ACT_ENVIRONMENT"] = true;
@@ -114,6 +115,30 @@ describe("Scrollytelling portfolio components", () => {
       openBtn?.click();
     });
     expect(document.body.textContent).toMatch(/Explainable FairMatch worker ranking/i);
+
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
+  });
+
+  it("spawns click shockwave bursts on pointerdown", () => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(<PointerEffects />);
+    });
+
+    act(() => {
+      window.dispatchEvent(
+        new MouseEvent("pointerdown", { bubbles: true, clientX: 120, clientY: 240 }),
+      );
+    });
+
+    const burstNode = container.querySelector('[style*="left: 120px"]');
+    expect(burstNode).not.toBeNull();
 
     act(() => {
       root.unmount();
