@@ -117,7 +117,7 @@ export function Overlay({
         <motion.div
           style={{ opacity: s2Opacity, y: s2Y }}
           onMouseMove={handleCardSpotlight}
-          className="glass-card pointer-events-auto absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl p-4 shadow-[0_24px_80px_rgba(0,0,0,0.8)] md:inset-x-auto md:bottom-auto md:left-0 md:mx-0 md:max-w-[340px] md:p-7 lg:max-w-[390px]"
+          className="glass-card pointer-events-auto absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl p-4 shadow-[0_24px_80px_rgba(0,0,0,0.8)] md:inset-x-auto md:bottom-auto md:left-0 md:mx-0 md:max-w-[325px] md:p-6 lg:max-w-[365px]"
         >
           <span className="font-mono text-[9.5px] tracking-[0.2em] text-amber-300/90 uppercase sm:text-[10px]">
             01 · Product Craft &amp; Engineering
@@ -149,7 +149,7 @@ export function Overlay({
         <motion.div
           style={{ opacity: s3Opacity, y: s3Y }}
           onMouseMove={handleCardSpotlight}
-          className="glass-card pointer-events-auto absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl p-4 text-left shadow-[0_24px_80px_rgba(0,0,0,0.8)] md:inset-x-auto md:bottom-auto md:right-0 md:mx-0 md:max-w-[340px] md:p-7 md:text-right lg:max-w-[390px]"
+          className="glass-card pointer-events-auto absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl p-4 text-left shadow-[0_24px_80px_rgba(0,0,0,0.8)] md:inset-x-auto md:bottom-auto md:right-0 md:mx-0 md:max-w-[325px] md:p-6 md:text-right lg:max-w-[365px]"
         >
           <span className="font-mono text-[9.5px] tracking-[0.2em] text-violet-300 uppercase sm:text-[10px]">
             02 · Deep Root Studios &amp; Beyond
