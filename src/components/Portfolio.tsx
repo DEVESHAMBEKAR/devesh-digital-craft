@@ -29,6 +29,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contactSchema } from "@/lib/contact-schema";
+import { handleCardSpotlight } from "@/lib/spotlight";
 import { ScrollyCanvas } from "./ScrollyCanvas";
 import { Projects } from "./Projects";
 
@@ -434,6 +435,9 @@ export default function Portfolio() {
               transition={{ duration: 0.55 }}
               className="space-y-5"
             >
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-amber-300 tabular-nums uppercase">
+                9.3 / 10.0 CGPA · SPPU Computer Engineering
+              </span>
               <p className="text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">
                 Devesh Suryakant Ambekar — <span className="text-violet-300">9.3 / 10.0 CGPA</span>{" "}
                 Computer Engineering undergraduate at SPPU.
@@ -476,11 +480,12 @@ export default function Portfolio() {
               {strengths.map(({ number, title, text, Icon }, idx) => (
                 <motion.article
                   key={number}
+                  onMouseMove={handleCardSpotlight}
                   initial={{ opacity: 0, x: 18 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="group flex items-center gap-4 rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 backdrop-blur-md transition-all hover:border-violet-400/35 hover:bg-white/[0.04]"
+                  className="glass-card group flex items-center gap-4 rounded-xl p-5 hover:border-violet-400/35"
                 >
                   <span className="font-mono text-[10px] text-zinc-500">{number}</span>
                   <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-violet-300">
@@ -516,11 +521,12 @@ export default function Portfolio() {
             {skillGroups.map((group, idx) => (
               <motion.article
                 key={group.number}
+                onMouseMove={handleCardSpotlight}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-md transition-colors hover:border-white/20 hover:bg-white/[0.035]"
+                className="glass-card rounded-2xl p-6 hover:border-white/20"
               >
                 <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
                   <span>{group.number}</span>
@@ -531,7 +537,7 @@ export default function Portfolio() {
                   {group.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-zinc-300"
+                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-zinc-300 transition-colors hover:border-violet-400/35 hover:text-white"
                     >
                       {tag}
                     </span>
@@ -562,11 +568,12 @@ export default function Portfolio() {
               {milestones.map((item, index) => (
                 <motion.article
                   key={item.company}
+                  onMouseMove={handleCardSpotlight}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-md"
+                  className="glass-card rounded-2xl p-6"
                 >
                   <div className="flex items-center justify-between font-mono text-[10px] tracking-wider text-violet-300 uppercase">
                     <span className="inline-flex items-center gap-2">
@@ -611,14 +618,15 @@ export default function Portfolio() {
               {educationHistory.map((edu, idx) => (
                 <motion.article
                   key={edu.school}
+                  onMouseMove={handleCardSpotlight}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className={`relative overflow-hidden rounded-2xl border p-6 backdrop-blur-xl ${
+                  className={`glass-card relative overflow-hidden rounded-2xl p-6 ${
                     edu.highlight
                       ? "border-violet-400/30 bg-gradient-to-br from-violet-500/[0.07] via-white/[0.025] to-transparent"
-                      : "border-white/[0.08] bg-white/[0.02]"
+                      : ""
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -627,7 +635,7 @@ export default function Portfolio() {
                         <GraduationCap className="h-5 w-5" />
                       </div>
                       <div>
-                        <span className="block font-mono text-[9px] tracking-[0.16em] text-zinc-400 uppercase">
+                        <span className="block font-mono text-[9px] tracking-[0.16em] text-zinc-400 tabular-nums uppercase">
                           {edu.period} · {edu.location}
                         </span>
                         <h3 className="mt-0.5 text-base font-bold text-white sm:text-lg">
@@ -636,7 +644,13 @@ export default function Portfolio() {
                       </div>
                     </div>
 
-                    <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] font-medium text-emerald-300">
+                    <span
+                      className={`rounded-full border px-3 py-1 font-mono text-[10px] font-medium tabular-nums ${
+                        edu.highlight
+                          ? "border-amber-400/35 bg-amber-500/10 text-amber-300"
+                          : "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+                      }`}
+                    >
                       {edu.score}
                     </span>
                   </div>
@@ -649,44 +663,52 @@ export default function Portfolio() {
           {/* Certificates, Research Publication & Languages */}
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_0.75fr]">
             <motion.div
+              onMouseMove={handleCardSpotlight}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-md"
+              className="glass-card rounded-2xl p-6"
             >
               <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-zinc-400 uppercase">
                 <span className="inline-flex items-center gap-2">
                   <Award className="h-3.5 w-3.5 text-amber-300" />
                   Certificates &amp; Hackathons
                 </span>
-                <span className="text-zinc-500">05</span>
+                <span className="text-zinc-500 tabular-nums">05</span>
               </div>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {certificates.map((cert) => (
                   <div
                     key={cert.title}
-                    className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5"
+                    className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-violet-400/30"
                   >
                     <div className="text-xs font-semibold text-white">{cert.title}</div>
-                    <div className="mt-1 font-mono text-[10px] text-violet-300">{cert.issuer}</div>
+                    <div
+                      className={`mt-1 font-mono text-[10px] ${
+                        cert.issuer === "Qualified" ? "text-emerald-300" : "text-violet-300"
+                      }`}
+                    >
+                      {cert.issuer}
+                    </div>
                   </div>
                 ))}
               </div>
             </motion.div>
 
             <motion.div
+              onMouseMove={handleCardSpotlight}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              className="flex flex-col justify-between gap-5 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 backdrop-blur-md"
+              className="glass-card flex flex-col justify-between gap-5 rounded-2xl p-6"
             >
               <div>
-                <div className="mb-3 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-zinc-400 uppercase">
+                <div className="mb-3 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-amber-300 uppercase">
                   <span className="inline-flex items-center gap-2">
-                    <BookOpen className="h-3.5 w-3.5 text-violet-300" />
-                    Research Publication
+                    <BookOpen className="h-3.5 w-3.5 text-amber-300" />
+                    Research Publication · Zenodo
                   </span>
-                  <span className="text-zinc-500">ZENODO · 09/11/2026</span>
+                  <span className="text-zinc-500 tabular-nums">09/11/2026</span>
                 </div>
                 <h3 className="text-sm font-semibold leading-snug text-white">
                   FairMatch: An Explainable and Fairness-Aware Worker Recommendation Framework for
@@ -858,8 +880,9 @@ export default function Portfolio() {
 
             <form
               onSubmit={handleContact}
+              onMouseMove={handleCardSpotlight}
               noValidate
-              className="space-y-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 backdrop-blur-xl sm:p-8"
+              className="glass-card space-y-4 rounded-2xl p-6 sm:p-8"
             >
               <div className="flex items-center justify-between pb-1 font-mono text-[10px] tracking-[0.18em] text-zinc-400">
                 <span>01 / NEW CONNECTION</span>

@@ -1,5 +1,7 @@
-import { motion, useTransform, type MotionValue } from "framer-motion";
+import { useState } from "react";
+import { motion, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Download, Sparkles } from "lucide-react";
+import { handleCardSpotlight } from "@/lib/spotlight";
 
 interface OverlayProps {
   scrollYProgress: MotionValue<number>;
@@ -14,6 +16,8 @@ export function Overlay({
   totalFrames,
   onExploreWork,
 }: OverlayProps) {
+  const [frameNum, setFrameNum] = useState(0);
+
   // Section 1 (0% -> ~24% scroll): Left-anchored on desktop, bottom-anchored on mobile (never covers face)
   const s1Opacity = useTransform(scrollYProgress, [0, 0.14, 0.23], [1, 1, 0]);
   const s1Y = useTransform(scrollYProgress, [0, 0.24], [0, -56]);
@@ -31,6 +35,11 @@ export function Overlay({
   const hudOpacity = useTransform(scrollYProgress, [0, 0.05, 0.88, 0.98], [0.9, 1, 1, 0]);
   const progressScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const idx = Math.max(0, Math.min(totalFrames - 1, Math.round(latest * (totalFrames - 1))));
+    if (idx !== frameNum) setFrameNum(idx);
+  });
+
   const isPreloading = loadedCount < totalFrames;
 
   return (
@@ -45,12 +54,12 @@ export function Overlay({
           Available for 2026
         </span>
 
-        <span className="hidden items-center gap-2.5 rounded-full border border-white/10 bg-[#121212]/65 px-3.5 py-1.5 backdrop-blur-md sm:inline-flex">
+        <span className="hidden items-center gap-2.5 rounded-full border border-white/10 bg-[#121212]/65 px-3.5 py-1.5 tabular-nums backdrop-blur-md sm:inline-flex">
           <span className="text-zinc-500">SEQUENCE</span>
           <span className="text-zinc-200">
             {isPreloading
               ? `BUFFERING ${Math.round((loadedCount / totalFrames) * 100)}%`
-              : `${totalFrames} FRAMES · READY`}
+              : `${String(frameNum).padStart(2, "0")} / ${String(totalFrames - 1)} · PUNE, IN`}
           </span>
         </span>
       </motion.div>
@@ -79,29 +88,36 @@ export function Overlay({
           </p>
 
           <div className="pointer-events-auto mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3">
-            <button
+            <motion.button
               type="button"
               onClick={onExploreWork}
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-semibold text-[#121212] shadow-[0_10px_30px_rgba(255,255,255,0.14)] transition-all hover:scale-[1.02] hover:bg-zinc-200 sm:px-5 sm:py-2.5 sm:text-xs"
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-semibold text-[#121212] shadow-[0_10px_30px_rgba(255,255,255,0.14)] transition-colors hover:bg-zinc-200 sm:px-5 sm:py-2.5 sm:text-xs"
             >
               Explore Work
               <ArrowDownRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </button>
-            <a
+            </motion.button>
+            <motion.a
               href="/devesh-ambekar-resume.pdf"
               download="Devesh-Ambekar-Resume.pdf"
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#121212]/70 px-4 py-2 text-[11px] font-medium text-zinc-200 backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/10 sm:px-5 sm:py-2.5 sm:text-xs"
             >
               <Download className="h-3.5 w-3.5 text-violet-300" />
               Résumé
-            </a>
+            </motion.a>
           </div>
         </motion.div>
 
         {/* Section 2: ~30% Scroll — Left Aligned in side space */}
         <motion.div
           style={{ opacity: s2Opacity, y: s2Y }}
-          className="absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl border border-white/10 bg-[#121212]/80 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-xl md:inset-x-auto md:bottom-auto md:left-0 md:mx-0 md:max-w-[340px] md:p-7 lg:max-w-[390px]"
+          onMouseMove={handleCardSpotlight}
+          className="glass-card pointer-events-auto absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl p-4 shadow-[0_24px_80px_rgba(0,0,0,0.8)] md:inset-x-auto md:bottom-auto md:left-0 md:mx-0 md:max-w-[340px] md:p-7 lg:max-w-[390px]"
         >
           <span className="font-mono text-[9.5px] tracking-[0.2em] text-amber-300/90 uppercase sm:text-[10px]">
             01 · Product Craft &amp; Engineering
@@ -132,30 +148,34 @@ export function Overlay({
         {/* Section 3: ~60% Scroll — Right Aligned in side space */}
         <motion.div
           style={{ opacity: s3Opacity, y: s3Y }}
-          className="absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl border border-white/10 bg-[#121212]/80 p-4 text-left shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-xl md:inset-x-auto md:bottom-auto md:right-0 md:mx-0 md:max-w-[340px] md:p-7 md:text-right lg:max-w-[390px]"
+          onMouseMove={handleCardSpotlight}
+          className="glass-card pointer-events-auto absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl p-4 text-left shadow-[0_24px_80px_rgba(0,0,0,0.8)] md:inset-x-auto md:bottom-auto md:right-0 md:mx-0 md:max-w-[340px] md:p-7 md:text-right lg:max-w-[390px]"
         >
-          <span className="font-mono text-[10px] tracking-[0.22em] text-violet-300 uppercase">
+          <span className="font-mono text-[9.5px] tracking-[0.2em] text-violet-300 uppercase sm:text-[10px]">
             02 · Deep Root Studios &amp; Beyond
           </span>
-          <h2 className="mt-2.5 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-4xl sm:leading-[1.08]">
+          <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white sm:mt-2.5 sm:text-4xl sm:leading-[1.08]">
             Bridging design{" "}
             <span className="bg-gradient-to-r from-amber-200 via-violet-300 to-indigo-300 bg-clip-text text-transparent">
               and engineering.
             </span>
           </h2>
-          <p className="mt-3 text-xs leading-relaxed text-zinc-300 sm:text-sm">
+          <p className="mt-2.5 text-xs leading-relaxed text-zinc-300 sm:mt-3 sm:text-sm">
             SPPU Computer Engineering (9.3 CGPA) &amp; Co-Founder at Deep Root Studios. Shipping
             tested systems — from ShramSetu &amp; Jharkhand Tourism to live Vercel apps.
           </p>
-          <div className="pointer-events-auto mt-5 flex md:justify-end">
-            <button
+          <div className="mt-5 flex md:justify-end">
+            <motion.button
               type="button"
               onClick={onExploreWork}
-              className="group inline-flex items-center gap-2 rounded-full border border-violet-400/35 bg-violet-500/15 px-4 py-2 font-mono text-[11px] tracking-wider text-violet-200 uppercase backdrop-blur-md transition-all hover:border-violet-300/60 hover:bg-violet-500/25"
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+              className="group inline-flex items-center gap-2 rounded-full border border-violet-400/35 bg-violet-500/15 px-4 py-2 font-mono text-[11px] tracking-wider text-violet-200 uppercase backdrop-blur-md transition-colors hover:border-violet-300/60 hover:bg-violet-500/25"
             >
               View Case Studies
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+            </motion.button>
           </div>
         </motion.div>
       </div>
@@ -173,18 +193,27 @@ export function Overlay({
         </motion.div>
       </div>
 
-      {/* Vertical Progress Track */}
+      {/* Vertical Progress Track with Live Frame Index & Kinetic Tick Marks */}
       <motion.div
         style={{ opacity: hudOpacity }}
         aria-hidden="true"
-        className="fixed right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 sm:flex"
+        className="fixed right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 tabular-nums sm:flex"
       >
-        <span className="font-mono text-[9px] text-zinc-500">00</span>
-        <div className="relative h-24 w-[2px] overflow-hidden rounded-full bg-white/10">
-          <motion.div
-            style={{ scaleY: progressScaleY, transformOrigin: "top" }}
-            className="h-full w-full bg-gradient-to-b from-amber-300 via-violet-400 to-indigo-400"
-          />
+        <span className="font-mono text-[9px] text-violet-300">
+          {String(frameNum).padStart(2, "0")}
+        </span>
+        <div className="relative flex h-28 w-3 items-center justify-center">
+          <div className="relative h-full w-[2px] overflow-hidden rounded-full bg-white/10">
+            <motion.div
+              style={{ scaleY: progressScaleY, transformOrigin: "top" }}
+              className="h-full w-full bg-gradient-to-b from-amber-300 via-violet-400 to-indigo-400"
+            />
+          </div>
+          <div className="pointer-events-none absolute inset-y-1 right-0 flex flex-col justify-between">
+            {[0, 1, 2, 3, 4].map((tick) => (
+              <span key={tick} className="h-px w-1.5 bg-white/25" />
+            ))}
+          </div>
         </div>
         <span className="font-mono text-[9px] text-zinc-500">{String(totalFrames - 1)}</span>
       </motion.div>

@@ -127,6 +127,76 @@
   z-index: 2;
 }
 
+/* Obsidian Noir Frosted Glassmorphism & Cursor-Tracking Radial Spotlight */
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    background-color 220ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 220ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+    rgba(167, 139, 250, 0.42),
+    transparent 62%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+/* Fanned 3D Mobile Poster Frames */
+.fan-left {
+  transform: rotate(-7deg) translateX(-8px) translateY(6px);
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fan-center {
+  transform: translateY(-4px);
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fan-right {
+  transform: rotate(7deg) translateX(8px) translateY(6px);
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .fan-left {
+  transform: rotate(-11deg) translateX(-16px) translateY(-4px);
+}
+
+.group:hover .fan-center {
+  transform: translateY(-12px) scale(1.04);
+}
+
+.group:hover .fan-right {
+  transform: rotate(11deg) translateX(16px) translateY(-4px);
+}
+
 /* Case Study Dialog Styling */
 .project-dialog {
   width: min(620px, calc(100% - 32px));

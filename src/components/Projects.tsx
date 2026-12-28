@@ -20,8 +20,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { handleCardSpotlight } from "@/lib/spotlight";
 import shramsetuCover from "@/assets/projects/shramsetu-cover.jpg";
-import thrivesphereCover from "@/assets/projects/thrivesphere-cover.jpg";
+import thrivesphereCover from "@/assets/projects/thrivesphere-cover-noir.png";
 import shramsetuHomeScreen from "@/assets/projects/screens/shramsetu-home.png";
 import shramsetuWorkersScreen from "@/assets/projects/screens/shramsetu-workers.png";
 import shramsetuAdminScreen from "@/assets/projects/screens/shramsetu-admin.png";
@@ -220,12 +221,12 @@ function PosterTemplateVisual({ project }: { project: ProjectCaseStudy }) {
           {project.screens.map((screen, i) => (
             <div
               key={screen.label}
-              className={`relative w-[27%] max-w-[138px] overflow-hidden rounded-xl border border-white/20 bg-[#0b0b0f] shadow-[0_20px_50px_rgba(0,0,0,0.85)] transition-transform duration-500 ${
+              className={`relative w-[27%] max-w-[138px] overflow-hidden rounded-xl border border-white/20 bg-[#0b0b0f] shadow-[0_20px_50px_rgba(0,0,0,0.85)] ${
                 i === 0
-                  ? "-rotate-3 translate-y-2 group-hover:-rotate-1 group-hover:translate-y-0"
+                  ? "fan-left"
                   : i === 1
-                    ? "z-10 -translate-y-2 scale-105 border-violet-400/45 group-hover:scale-110"
-                    : "rotate-3 translate-y-2 group-hover:rotate-1 group-hover:translate-y-0"
+                    ? "fan-center z-10 border-violet-400/45"
+                    : "fan-right"
               }`}
             >
               <div className="aspect-[9/16] w-full overflow-hidden">
@@ -296,10 +297,12 @@ function PosterTemplateVisual({ project }: { project: ProjectCaseStudy }) {
           {project.screens.map((screen, i) => (
             <div
               key={screen.label}
-              className={`relative w-[28%] max-w-[120px] overflow-hidden rounded-xl border border-white/15 bg-[#0a0c0b] shadow-[0_18px_45px_rgba(0,0,0,0.85)] transition-transform duration-500 ${
-                i === 1
-                  ? "z-10 -translate-y-2 scale-105 border-emerald-400/40 group-hover:scale-110"
-                  : "translate-y-2 opacity-90 group-hover:translate-y-0"
+              className={`relative w-[28%] max-w-[120px] overflow-hidden rounded-xl border border-white/15 bg-[#0a0c0b] shadow-[0_18px_45px_rgba(0,0,0,0.85)] ${
+                i === 0
+                  ? "fan-left opacity-90"
+                  : i === 1
+                    ? "fan-center z-10 border-emerald-400/40"
+                    : "fan-right opacity-90"
               }`}
             >
               <div className="aspect-[9/16] w-full overflow-hidden">
@@ -456,11 +459,12 @@ export function Projects() {
           {caseStudies.map((project, idx) => (
             <motion.article
               key={project.id}
+              onMouseMove={handleCardSpotlight}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] backdrop-blur-xl transition-all duration-300 hover:border-violet-400/35 hover:bg-white/[0.04] hover:shadow-[0_24px_80px_-20px_rgba(139,92,246,0.22)] ${
+              className={`glass-card group flex flex-col overflow-hidden rounded-2xl hover:border-violet-400/35 hover:shadow-[0_24px_80px_-20px_rgba(139,92,246,0.22)] ${
                 project.featured ? "lg:col-span-2 lg:grid lg:grid-cols-[1.12fr_0.88fr]" : ""
               }`}
             >
@@ -518,7 +522,13 @@ export function Projects() {
                       {project.name}
                     </h3>
                     {project.proof && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[9px] text-emerald-300">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9px] ${
+                          project.id === "jharkhand"
+                            ? "border-amber-400/30 bg-amber-500/10 text-amber-300"
+                            : "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+                        }`}
+                      >
                         <Check className="h-3 w-3" />
                         {project.proof}
                       </span>
