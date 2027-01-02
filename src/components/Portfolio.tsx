@@ -12,6 +12,7 @@ import {
   Copy,
   Download,
   Github,
+  Globe,
   GraduationCap,
   Linkedin,
   Mail,
@@ -36,7 +37,7 @@ import { PointerEffects } from "./PointerEffects";
 
 const navItems = [
   ["Intro", "home"],
-  ["Work", "projects"],
+  ["Projects", "projects"],
   ["About", "about"],
   ["Skills", "skills"],
   ["Experience", "experience"],
@@ -45,12 +46,12 @@ const navItems = [
 ] as const;
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/DEVESHAMBEKAR", Icon: Github },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/devesh-ambekar-34b13b2a0/",
     Icon: Linkedin,
   },
+  { label: "GitHub", href: "https://github.com/DEVESHAMBEKAR", Icon: Github },
   { label: "LeetCode", href: "https://leetcode.com/u/ThunderBeastTech/", Icon: Terminal },
   { label: "Email", href: "mailto:deveshambekar@outlook.com", Icon: Mail },
 ];
@@ -58,110 +59,141 @@ const socials = [
 const strengths = [
   {
     number: "01",
-    title: "Software & Backend Engineering",
-    text: "Hands-on across React.js, Flutter, Firebase, Supabase, PostgreSQL, and Row-Level Security.",
-    Icon: Code2,
-  },
-  {
-    number: "02",
-    title: "AI Data & Product Building",
-    text: "Coordinating AI data collection, dataset QA, FairMatch ranking research, and tested launches.",
+    title: "AI Engineering & Data Pipelines",
+    text: "End-to-end AI data collection, annotation, QA workflows, Voice AI automation, and explainable ranking research.",
     Icon: Rocket,
   },
   {
-    number: "03",
-    title: "Co-Founder · Deep Root Studios",
-    text: "Client discovery, requirements gathering, solution planning, and end-to-end delivery.",
+    number: "02",
+    title: "Forward Deployed Engineering",
+    text: "Client discovery, requirements scoping, rapid full-stack solution deployment, and stakeholder delivery.",
     Icon: BriefcaseBusiness,
+  },
+  {
+    number: "03",
+    title: "Full-Stack & Cloud Architecture",
+    text: "Production builds across Python, C++, React.js, Flutter, Supabase (Auth, RLS, Storage), and AWS.",
+    Icon: Code2,
   },
 ];
 
 const skillGroups = [
-  { title: "Programming Languages", number: "01", tags: ["C", "C++", "Python", "JavaScript"] },
   {
-    title: "Web & App Development",
+    title: "Programming Languages",
+    number: "01",
+    tags: ["C", "C++", "Python", "JavaScript", "SQL"],
+  },
+  {
+    title: "Full-Stack & Mobile",
     number: "02",
-    tags: ["React.js", "Flutter", "HTML5", "CSS3", "Responsive Web Design"],
+    tags: ["React.js", "React Native", "Flutter (Riverpod, GoRouter)", "HTML5", "CSS3"],
   },
   {
-    title: "Backend & APIs",
+    title: "Backend, DB & Cloud",
     number: "03",
-    tags: ["Firebase", "Supabase", "REST API Integration", "Authentication"],
+    tags: [
+      "Supabase (Auth, RLS, Storage)",
+      "Firebase",
+      "PostgreSQL",
+      "MongoDB",
+      "REST APIs",
+      "AWS (EC2, S3)",
+      "Vercel",
+      "Git",
+      "Linux",
+    ],
   },
-  { title: "Databases", number: "04", tags: ["SQL", "PostgreSQL", "Firebase Firestore"] },
   {
-    title: "Data Analytics & AI",
+    title: "Data & Core CS",
+    number: "04",
+    tags: [
+      "DSA",
+      "OOP",
+      "DBMS",
+      "Repository Pattern",
+      "Pandas",
+      "NumPy",
+      "Power BI",
+      "Tableau",
+      "Statistical Analysis",
+    ],
+  },
+  {
+    title: "Leadership & Business (FDE Edge)",
     number: "05",
-    tags: ["Power BI", "Tableau", "Pandas", "NumPy", "Prompt Engineering", "AI Data Annotation"],
-  },
-  {
-    title: "CS Fundamentals & Tools",
-    number: "06",
-    tags: ["DSA", "OOP", "DBMS", "Git", "GitHub", "VS Code", "Linux"],
+    tags: [
+      "Technical Project Leadership",
+      "Client Discovery",
+      "Requirements Scoping",
+      "Solution Deployment",
+      "QA",
+      "CRM",
+    ],
   },
 ];
 
 const milestones = [
   {
-    date: "06/2025 — Present",
-    title: "Co-Founder",
+    date: "06/2025 – Present",
+    location: "Pune, Maharashtra",
+    title: "Technical Project Lead – AI Data & Full-Stack Solutions",
     company: "Deep Root Studios",
     bullets: [
-      "Coordinated end-to-end delivery of AI data collection, annotation, and evaluation projects according to client requirements.",
-      "Managed dataset creation workflows and quality assurance activities to maintain data consistency.",
-      "Developed operational processes supporting AI data and automation services.",
-      "Handled client discovery, requirements gathering, solution planning, and project execution.",
+      "Led end-to-end AI data collection, annotation, and QA workflows, translating client requirements into technical specs and ML-ready datasets.",
+      "Directed full-stack web and commerce deployments (Vercel, Shopify, Razorpay) alongside process automation and stakeholder delivery.",
     ],
-    tags: ["AI Data Ops", "Leadership", "QA & Automation"],
+    tags: ["AI Data Pipelines", "Vercel", "Shopify", "Razorpay", "QA"],
   },
   {
-    date: "05/2026 — 06/2026",
+    date: "03/2026 – 04/2026",
+    location: "Pune, Maharashtra",
+    title: "Software & Technical Intern",
+    company: "Rubicon",
+    bullets: [
+      "Completed structured technical assignments, algorithmic problem-solving, aptitude evaluations, and stakeholder communication modules aligned with industry delivery standards.",
+    ],
+    tags: ["Algorithms", "Technical Delivery", "Communication"],
+  },
+  {
+    date: "05/2026 – 06/2026",
+    location: "Campus",
     title: "Paytm Campus Ambassador",
     company: "Paytm",
     bullets: [
-      "Promoted digital payment solutions and supported student engagement initiatives.",
-      "Represented the brand in campus outreach activities and communicated product information to students.",
+      "Drove campus outreach, product education, and student engagement for Paytm digital payment solutions.",
     ],
-    tags: ["Campus Outreach", "Product Communication", "Community"],
+    tags: ["Campus Outreach", "Product Education", "Engagement"],
   },
 ];
 
 const educationHistory = [
   {
-    period: "Aug 2023 — Jul 2027",
+    period: "Aug 2023 – Jul 2027",
     location: "Pune, Maharashtra",
     school: "Savitribai Phule Pune University (SPPU)",
-    degree: "Bachelor of Engineering (B.E.) in Computer Engineering",
-    score: "CGPA: 9.3 / 10.0",
+    degree: "B.E. in Computer Engineering",
+    score: "CGPA: 9.3/10.0",
     highlight: true,
   },
   {
-    period: "2021 — 2023",
+    period: "2021 – 2023",
     location: "Basmath, India",
     school: "Cambridge Junior College",
-    degree: "Higher Secondary Certificate (HSC) — Computer Science",
+    degree: "HSC, Computer Science",
     score: "Grade: A+",
-    highlight: false,
-  },
-  {
-    period: "2020 — 2021",
-    location: "Basmath, India",
-    school: "Universal English School",
-    degree: "Secondary School Certificate (SSC)",
-    score: "Percentage: 98.4%",
     highlight: false,
   },
 ];
 
 const certificates = [
-  { title: "Smart India Hackathon 2025", issuer: "Qualified" },
   {
     title: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
     issuer: "Oracle",
   },
+  { title: "Smart India Hackathon 2025 — Qualified", issuer: "Qualified" },
+  { title: "Adobe India Hackathon", issuer: "Unstop" },
   { title: "Electronic Arts — Software Engineering Job Simulation", issuer: "Forage" },
   { title: "Hewlett Packard Enterprise — Software Engineering Job Simulation", issuer: "Forage" },
-  { title: "Adobe India Hackathon", issuer: "Unstop" },
 ];
 
 function scrollToSection(id: string) {
@@ -176,18 +208,18 @@ function Wordmark({ footer = false }: { footer?: boolean }) {
         event.preventDefault();
         scrollToSection("home");
       }}
-      aria-label="Devesh Ambekar — back to top"
+      aria-label="Devesh Suryakant Ambekar — back to top"
       className="inline-flex shrink-0 items-center gap-2.5"
     >
       <span className="font-mono text-base font-medium text-white">
-        DA<span className="text-violet-400">.</span>
+        DA<span className="text-zinc-400">.</span>
       </span>
       <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-zinc-400">
         DEVESH AMBEKAR
       </span>
       {!footer && (
         <span
-          className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"
+          className="h-1.5 w-1.5 rounded-full bg-zinc-200 shadow-[0_0_8px_rgba(255,255,255,0.6)]"
           aria-label="Available"
         />
       )}
@@ -216,7 +248,7 @@ function SectionHeading({
     >
       <div className="max-w-2xl">
         <span className="inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.22em] text-zinc-400 uppercase">
-          <span className="h-px w-6 bg-violet-400" />
+          <span className="h-px w-6 bg-zinc-400" />
           {eyebrow}
         </span>
         <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl sm:leading-[1.04]">
@@ -224,7 +256,7 @@ function SectionHeading({
         </h2>
         {body && <p className="mt-4 max-w-lg text-sm leading-relaxed text-zinc-400">{body}</p>}
       </div>
-      <span className="font-mono text-xs text-zinc-400">
+      <span className="font-mono text-xs tabular-nums text-zinc-400">
         {number} <span className="text-zinc-600">/ 06</span>
       </span>
     </motion.div>
@@ -297,10 +329,11 @@ export default function Portfolio() {
   }
 
   return (
-    <main className="min-h-screen bg-[#121212] text-zinc-100 selection:bg-violet-500/30 selection:text-white">
+    <main className="min-h-screen bg-[#121212] text-zinc-100 selection:bg-white/20 selection:text-white">
       <PointerEffects />
-      {/* Top Floating Glass Navbar */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.06] bg-[#121212]/70 backdrop-blur-xl">
+
+      {/* Minimalist Monochrome Floating Glass Navbar */}
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.06] bg-[#121212]/75 backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-[min(1220px,calc(100%-2.5rem))] items-center justify-between gap-6">
           <Wordmark />
 
@@ -321,7 +354,7 @@ export default function Portfolio() {
                 {activeSection === id && (
                   <motion.span
                     layoutId="nav-underline"
-                    className="absolute inset-x-0 -bottom-0.5 h-px bg-violet-400"
+                    className="absolute inset-x-0 -bottom-0.5 h-px bg-white"
                   />
                 )}
               </a>
@@ -332,10 +365,10 @@ export default function Portfolio() {
             <a
               href="/devesh-ambekar-resume.pdf"
               download="Devesh-Ambekar-Resume.pdf"
-              className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] text-zinc-200 transition-all hover:border-white/30 hover:bg-white/10 lg:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] text-zinc-200 transition-all hover:border-white/35 hover:bg-white/10 lg:inline-flex"
             >
-              <Download className="h-3 w-3 text-violet-300" />
-              Résumé
+              <Download className="h-3 w-3" />
+              Download Resume
             </a>
             <a
               href="#contact"
@@ -343,9 +376,9 @@ export default function Portfolio() {
                 event.preventDefault();
                 scrollToSection("contact");
               }}
-              className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-zinc-100 transition-all hover:border-violet-400/50 hover:bg-violet-500/15 md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-zinc-100 transition-all hover:border-white/40 hover:bg-white/10 md:inline-flex"
             >
-              Let&apos;s talk <ArrowUpRight className="h-3.5 w-3.5 text-violet-300" />
+              Contact <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
 
             <Button
@@ -377,7 +410,7 @@ export default function Portfolio() {
                   scrollToSection(id);
                 }}
                 className={`flex items-center justify-between border-b border-white/[0.06] py-3.5 text-sm ${
-                  activeSection === id ? "font-medium text-violet-300" : "text-zinc-400"
+                  activeSection === id ? "font-medium text-white" : "text-zinc-400"
                 }`}
               >
                 <span>{label}</span>
@@ -391,8 +424,8 @@ export default function Portfolio() {
                 onClick={() => setMenuOpen(false)}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 font-mono text-xs text-zinc-100"
               >
-                <Download className="h-3.5 w-3.5 text-violet-300" />
-                Résumé PDF
+                <Download className="h-3.5 w-3.5" />
+                Download Resume
               </a>
               <a
                 href="#contact"
@@ -403,27 +436,30 @@ export default function Portfolio() {
                 }}
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-[#121212]"
               >
-                Let&apos;s talk <ArrowUpRight className="h-3.5 w-3.5" />
+                Contact <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </nav>
         )}
       </header>
 
-      {/* Component 1 & 2: 500vh Scrollytelling Canvas + Parallax Overlay */}
-      <ScrollyCanvas onExploreWork={() => scrollToSection("projects")} />
+      {/* Component 1 & 2: 500vh Noir B&W Scrollytelling Canvas + Hero & Parallax Overlay */}
+      <ScrollyCanvas
+        onExploreWork={() => scrollToSection("projects")}
+        onContact={() => scrollToSection("contact")}
+      />
 
-      {/* Component 3: Glass-Morphism Project Poster Templates & Live Deployments */}
+      {/* Component 3: Filterable Projects Showcase */}
       <Projects />
 
       {/* About & Core Strengths */}
       <section id="about" className="border-t border-white/[0.08] bg-[#121212] py-24 sm:py-32">
-        <div className="mx-auto w-[min(1180px,calc(100%-3rem))]">
+        <div className="mx-auto w-[min(1180px,calc(100%-2rem))] sm:w-[min(1180px,calc(100%-3rem))]">
           <SectionHeading
             eyebrow="Profile Summary"
             title={
               <>
-                Beyond the <span className="text-violet-400">code.</span>
+                Engineering <span className="text-zinc-500">focus.</span>
               </>
             }
             number="02"
@@ -437,43 +473,38 @@ export default function Portfolio() {
               transition={{ duration: 0.55 }}
               className="space-y-5"
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-amber-300 tabular-nums uppercase">
-                9.3 / 10.0 CGPA · SPPU Computer Engineering
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-zinc-200 tabular-nums uppercase">
+                9.3/10.0 CGPA · SPPU Computer Engineering
               </span>
-              <p className="text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">
-                Devesh Suryakant Ambekar — <span className="text-violet-300">9.3 / 10.0 CGPA</span>{" "}
-                Computer Engineering undergraduate at SPPU.
-              </p>
+              <h3 className="text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">
+                Computer Engineering Undergraduate (9.3/10.0 CGPA) | Technical Project Lead at Deep
+                Root Studios
+              </h3>
               <p className="text-sm leading-relaxed text-zinc-400">
-                Hands-on experience in software development, backend integration, and AI data
-                operations across C++, Python, JavaScript, React.js, Flutter, Firebase, and
-                Supabase.
+                Computer Engineering undergraduate at SPPU (9.3/10.0 CGPA) and Technical Project
+                Lead at Deep Root Studios, bridging full-stack software development, AI data
+                pipelines, and client-facing solution delivery. Skilled in Python, C++, React.js,
+                Flutter, Supabase, and AWS; published researcher in explainable AI recommendations
+                seeking AI Engineer, Forward Deployed Engineer, or Software Engineer roles.
               </p>
-              <p className="text-sm leading-relaxed text-zinc-400">
-                Co-Founder at{" "}
-                <strong className="font-semibold text-zinc-200">Deep Root Studios</strong> with
-                experience in project coordination, dataset quality assurance, and client
-                requirements — seeking an entry-level Software Development Engineer role to build
-                reliable systems.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href="/devesh-ambekar-resume.pdf"
+                  download="Devesh-Ambekar-Resume.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-mono text-[11px] font-semibold text-[#121212] transition-colors hover:bg-zinc-200"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Download Resume
+                </a>
                 <a
                   href="#skills"
                   onClick={(event) => {
                     event.preventDefault();
                     scrollToSection("skills");
                   }}
-                  className="inline-flex items-center gap-2 font-mono text-xs font-medium text-violet-300 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-medium text-zinc-300 transition-colors hover:text-white"
                 >
-                  Explore technical arsenal <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href="/devesh-ambekar-resume.pdf"
-                  download="Devesh-Ambekar-Resume.pdf"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition-colors hover:border-violet-400/50 hover:text-white"
-                >
-                  <Download className="h-3.5 w-3.5 text-violet-300" />
-                  Download Resume PDF
+                  View Skills Matrix <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
             </motion.div>
@@ -487,17 +518,17 @@ export default function Portfolio() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="glass-card group flex items-center gap-4 rounded-xl p-5 hover:border-violet-400/35"
+                  className="glass-card group flex items-center gap-4 rounded-xl p-5 hover:border-white/25"
                 >
                   <span className="font-mono text-[10px] text-zinc-500">{number}</span>
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-violet-300">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-zinc-200">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="text-sm font-semibold text-white">{title}</h3>
                     <p className="mt-1 text-xs leading-relaxed text-zinc-400">{text}</p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-300" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                 </motion.article>
               ))}
             </div>
@@ -505,18 +536,18 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Technical Arsenal */}
+      {/* Skills Grid — 5 Clean Categories */}
       <section id="skills" className="border-t border-white/[0.08] bg-[#121212] py-24 sm:py-32">
-        <div className="mx-auto w-[min(1180px,calc(100%-3rem))]">
+        <div className="mx-auto w-[min(1180px,calc(100%-2rem))] sm:w-[min(1180px,calc(100%-3rem))]">
           <SectionHeading
-            eyebrow="Skills & Capabilities"
+            eyebrow="Skills Grid"
             title={
               <>
-                Technical <span className="text-violet-400">arsenal.</span>
+                Technical <span className="text-zinc-500">stack.</span>
               </>
             }
             number="03"
-            body="Full-stack engineering, backend architecture, data analytics, and AI operations workflows."
+            body="Five focused capability pillars across AI data pipelines, full-stack systems, cloud infrastructure, core CS, and client delivery."
           />
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -528,18 +559,20 @@ export default function Portfolio() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="glass-card rounded-2xl p-6 hover:border-white/20"
+                className={`glass-card rounded-2xl p-6 hover:border-white/25 ${
+                  idx === 4 ? "sm:col-span-2 lg:col-span-2" : ""
+                }`}
               >
                 <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
                   <span>{group.number}</span>
-                  <Code2 className="h-4 w-4 text-violet-400/80" />
+                  <Code2 className="h-4 w-4 text-zinc-300" />
                 </div>
                 <h3 className="mt-5 text-base font-semibold text-white">{group.title}</h3>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {group.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-zinc-300 transition-colors hover:border-violet-400/35 hover:text-white"
+                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
                     >
                       {tag}
                     </span>
@@ -551,21 +584,21 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Experience & Education */}
+      {/* Experience Timeline & Education */}
       <section id="experience" className="border-t border-white/[0.08] bg-[#121212] py-24 sm:py-32">
-        <div className="mx-auto w-[min(1180px,calc(100%-3rem))]">
+        <div className="mx-auto w-[min(1180px,calc(100%-2rem))] sm:w-[min(1180px,calc(100%-3rem))]">
           <SectionHeading
-            eyebrow="Professional Journey & Academics"
+            eyebrow="Experience & Academics"
             title={
               <>
-                Experience &amp; <span className="text-violet-400">education.</span>
+                Experience <span className="text-zinc-500">timeline.</span>
               </>
             }
             number="04"
           />
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            {/* Experience Timeline */}
+            {/* Experience Timeline (Exact Order: Deep Root Studios -> Rubicon -> Paytm) */}
             <div className="space-y-4">
               {milestones.map((item, index) => (
                 <motion.article
@@ -577,26 +610,29 @@ export default function Portfolio() {
                   transition={{ duration: 0.5, delay: index * 0.08 }}
                   className="glass-card rounded-2xl p-6"
                 >
-                  <div className="flex items-center justify-between font-mono text-[10px] tracking-wider text-violet-300 uppercase">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] tracking-wider text-zinc-300 tabular-nums uppercase">
                     <span className="inline-flex items-center gap-2">
                       <span
                         className={`h-2 w-2 rounded-full ${
                           index === 0
-                            ? "bg-violet-400 shadow-[0_0_10px_rgba(167,139,250,0.9)]"
-                            : "border border-violet-400"
+                            ? "bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]"
+                            : "border border-zinc-400"
                         }`}
                       />
-                      {item.date}
+                      {item.date} · {item.location}
                     </span>
                     <span className="text-zinc-500">0{index + 1}</span>
                   </div>
-                  <h3 className="mt-4 text-xl font-semibold text-white">
-                    {item.title} <span className="font-normal text-zinc-400">· {item.company}</span>
+                  <h3 className="mt-4 text-lg font-semibold text-white sm:text-xl">
+                    {item.company}{" "}
+                    <span className="block font-normal text-zinc-400 sm:inline">
+                      — {item.title}
+                    </span>
                   </h3>
                   <ul className="mt-3 space-y-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
                     {item.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-violet-400" />
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-zinc-300" />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -615,7 +651,7 @@ export default function Portfolio() {
               ))}
             </div>
 
-            {/* Education Stack */}
+            {/* Education Stack + Publication & Certifications */}
             <div id="education" className="space-y-4">
               {educationHistory.map((edu, idx) => (
                 <motion.article
@@ -626,14 +662,12 @@ export default function Portfolio() {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
                   className={`glass-card relative overflow-hidden rounded-2xl p-6 ${
-                    edu.highlight
-                      ? "border-violet-400/30 bg-gradient-to-br from-violet-500/[0.07] via-white/[0.025] to-transparent"
-                      : ""
+                    edu.highlight ? "border-white/20" : ""
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="grid h-10 w-10 place-items-center rounded-xl border border-violet-400/30 bg-violet-500/10 text-violet-300">
+                      <div className="grid h-10 w-10 place-items-center rounded-xl border border-white/15 bg-white/[0.04] text-zinc-200">
                         <GraduationCap className="h-5 w-5" />
                       </div>
                       <div>
@@ -646,24 +680,43 @@ export default function Portfolio() {
                       </div>
                     </div>
 
-                    <span
-                      className={`rounded-full border px-3 py-1 font-mono text-[10px] font-medium tabular-nums ${
-                        edu.highlight
-                          ? "border-amber-400/35 bg-amber-500/10 text-amber-300"
-                          : "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
-                      }`}
-                    >
+                    <span className="rounded-full border border-white/20 bg-white/[0.06] px-3 py-1 font-mono text-[10px] font-medium text-white tabular-nums">
                       {edu.score}
                     </span>
                   </div>
                   <p className="mt-3 text-sm text-zinc-300">{edu.degree}</p>
                 </motion.article>
               ))}
+
+              {/* Publication Card (No trailing @) */}
+              <motion.div
+                onMouseMove={handleCardSpotlight}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                className="glass-card rounded-2xl p-6"
+              >
+                <div className="mb-3 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-zinc-300 uppercase">
+                  <span className="inline-flex items-center gap-2">
+                    <BookOpen className="h-3.5 w-3.5 text-white" />
+                    Publication · Zenodo
+                  </span>
+                  <span className="text-zinc-500 tabular-nums">09/11/2026</span>
+                </div>
+                <h3 className="text-sm font-semibold leading-snug text-white">
+                  FairMatch: An Explainable and Fairness-Aware Worker Recommendation Framework for
+                  Cooperative Service Marketplaces
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                  Zenodo (09/11/2026) — Research on explainable and fairness-aware worker
+                  recommendations for cooperative service marketplaces.
+                </p>
+              </motion.div>
             </div>
           </div>
 
-          {/* Certificates, Research Publication & Languages */}
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+          {/* Certificates & Languages */}
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_0.6fr]">
             <motion.div
               onMouseMove={handleCardSpotlight}
               initial={{ opacity: 0, y: 18 }}
@@ -673,7 +726,7 @@ export default function Portfolio() {
             >
               <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-zinc-400 uppercase">
                 <span className="inline-flex items-center gap-2">
-                  <Award className="h-3.5 w-3.5 text-amber-300" />
+                  <Award className="h-3.5 w-3.5 text-white" />
                   Certificates &amp; Hackathons
                 </span>
                 <span className="text-zinc-500 tabular-nums">05</span>
@@ -682,16 +735,10 @@ export default function Portfolio() {
                 {certificates.map((cert) => (
                   <div
                     key={cert.title}
-                    className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-violet-400/30"
+                    className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-white/25"
                   >
                     <div className="text-xs font-semibold text-white">{cert.title}</div>
-                    <div
-                      className={`mt-1 font-mono text-[10px] ${
-                        cert.issuer === "Qualified" ? "text-emerald-300" : "text-violet-300"
-                      }`}
-                    >
-                      {cert.issuer}
-                    </div>
+                    <div className="mt-1 font-mono text-[10px] text-zinc-400">{cert.issuer}</div>
                   </div>
                 ))}
               </div>
@@ -702,54 +749,39 @@ export default function Portfolio() {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              className="glass-card flex flex-col justify-between gap-5 rounded-2xl p-6"
+              className="glass-card flex flex-col justify-between rounded-2xl p-6"
             >
               <div>
-                <div className="mb-3 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-amber-300 uppercase">
-                  <span className="inline-flex items-center gap-2">
-                    <BookOpen className="h-3.5 w-3.5 text-amber-300" />
-                    Research Publication · Zenodo
-                  </span>
-                  <span className="text-zinc-500 tabular-nums">09/11/2026</span>
-                </div>
-                <h3 className="text-sm font-semibold leading-snug text-white">
-                  FairMatch: An Explainable and Fairness-Aware Worker Recommendation Framework for
-                  Cooperative Service Marketplaces
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                  Published research on explainable, fairness-aware worker matching algorithms for
-                  cooperative gig service platforms.
-                </p>
-              </div>
-
-              <div className="border-t border-white/[0.08] pt-4">
-                <span className="block font-mono text-[9px] tracking-[0.18em] text-zinc-500 uppercase">
+                <span className="block font-mono text-[10px] tracking-[0.18em] text-zinc-400 uppercase">
                   Languages
                 </span>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {["Marathi", "Hindi", "English"].map((lang) => (
-                    <span
-                      key={lang}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-zinc-300"
-                    >
-                      {lang}
-                    </span>
-                  ))}
-                </div>
+                <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                  Multilingual communication across technical teams and client deployments.
+                </p>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {["Marathi", "Hindi", "English"].map((lang) => (
+                  <span
+                    key={lang}
+                    className="rounded-md border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] text-zinc-200"
+                  >
+                    {lang}
+                  </span>
+                ))}
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Online Profiles */}
+      {/* Online Profiles & Domains */}
       <section id="profiles" className="border-t border-white/[0.08] bg-[#121212] py-20">
-        <div className="mx-auto w-[min(1180px,calc(100%-3rem))]">
+        <div className="mx-auto w-[min(1180px,calc(100%-2rem))] sm:w-[min(1180px,calc(100%-3rem))]">
           <SectionHeading
-            eyebrow="Build in public"
+            eyebrow="Links & Profiles"
             title={
               <>
-                Connect &amp; <span className="text-violet-400">code.</span>
+                Online <span className="text-zinc-500">presence.</span>
               </>
             }
             number="05"
@@ -758,25 +790,32 @@ export default function Portfolio() {
           <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {[
               {
-                name: "GitHub",
-                label: "Code, experiments & open repositories",
-                href: "https://github.com/DEVESHAMBEKAR",
-                Icon: Github,
-                note: "BUILD IN PUBLIC",
-              },
-              {
-                name: "LeetCode",
-                label: "Problem-solving & algorithmic practice",
-                href: "https://leetcode.com/u/ThunderBeastTech/",
-                Icon: Terminal,
-                note: "STAY SHARP",
-              },
-              {
-                name: "LinkedIn",
-                label: "Professional network & updates",
+                name: "LinkedIn (Devesh Ambekar)",
+                label: "Professional profile & engineering updates",
                 href: "https://www.linkedin.com/in/devesh-ambekar-34b13b2a0/",
                 Icon: Linkedin,
-                note: "LET'S CONNECT",
+                note: "CONNECT",
+              },
+              {
+                name: "deveshambekar.in",
+                label: "Personal portfolio & resume home",
+                href: "https://deveshambekar.in",
+                Icon: Globe,
+                note: "PORTFOLIO",
+              },
+              {
+                name: "deeprootstudios.in",
+                label: "Deep Root Studios — commerce & AI data solutions",
+                href: "https://deeprootstudios.in",
+                Icon: Globe,
+                note: "LIVE DEPLOYMENT",
+              },
+              {
+                name: "GitHub (DEVESHAMBEKAR)",
+                label: "Repositories, codebases & technical benchmarks",
+                href: "https://github.com/DEVESHAMBEKAR",
+                Icon: Github,
+                note: "OPEN SOURCE",
               },
             ].map(({ name, label, href, Icon, note }, index) => (
               <a
@@ -784,10 +823,10 @@ export default function Portfolio() {
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center gap-4 py-6 transition-all hover:bg-white/[0.02] hover:px-3"
+                className="group flex items-center gap-4 py-5 transition-all hover:bg-white/[0.02] hover:px-3"
               >
                 <span className="w-8 font-mono text-[10px] text-zinc-500">0{index + 1}</span>
-                <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-violet-300">
+                <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-zinc-200">
                   <Icon className="h-4 w-4" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -797,7 +836,7 @@ export default function Portfolio() {
                 <span className="hidden font-mono text-[10px] tracking-[0.16em] text-zinc-500 sm:block">
                   {note}
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-300" />
+                <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
               </a>
             ))}
           </div>
@@ -806,12 +845,12 @@ export default function Portfolio() {
 
       {/* Contact Section */}
       <section id="contact" className="border-t border-white/[0.08] bg-[#121212] py-24 sm:py-32">
-        <div className="mx-auto w-[min(1180px,calc(100%-3rem))]">
+        <div className="mx-auto w-[min(1180px,calc(100%-2rem))] sm:w-[min(1180px,calc(100%-3rem))]">
           <SectionHeading
-            eyebrow="Have a project or role in mind?"
+            eyebrow="Get in touch"
             title={
               <>
-                Let&apos;s build <span className="text-violet-400">something.</span>
+                Let&apos;s build <span className="text-zinc-500">something.</span>
               </>
             }
             number="06"
@@ -820,8 +859,8 @@ export default function Portfolio() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div className="space-y-6">
               <p className="max-w-md text-sm leading-relaxed text-zinc-400">
-                Seeking entry-level Software Development Engineer opportunities, product
-                collaborations, or full-stack consulting from Pune, Maharashtra.
+                Seeking AI Engineer, Forward Deployed Engineer (FDE), and Software Engineer (SDE)
+                roles — available for engineering collaborations from Pune, Maharashtra, India.
               </p>
 
               <div className="space-y-3 border-t border-white/[0.08] pt-6">
@@ -831,7 +870,7 @@ export default function Portfolio() {
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href="mailto:deveshambekar@outlook.com"
-                    className="inline-flex items-center gap-2 text-base font-semibold text-white transition-colors hover:text-violet-300"
+                    className="inline-flex items-center gap-2 text-base font-semibold text-white transition-colors hover:text-zinc-300"
                   >
                     deveshambekar@outlook.com
                     <ArrowUpRight className="h-4 w-4" />
@@ -844,7 +883,7 @@ export default function Portfolio() {
                     className="h-7 rounded-full border border-white/10 bg-white/[0.04] px-3 font-mono text-[10px] text-zinc-300 hover:bg-white/10"
                   >
                     {copied ? (
-                      <Check className="mr-1.5 h-3 w-3 text-emerald-400" />
+                      <Check className="mr-1.5 h-3 w-3 text-white" />
                     ) : (
                       <Copy className="mr-1.5 h-3 w-3" />
                     )}
@@ -854,9 +893,9 @@ export default function Portfolio() {
 
                 <a
                   href="tel:+919975811244"
-                  className="inline-flex items-center gap-2 font-mono text-xs text-zinc-300 transition-colors hover:text-violet-300"
+                  className="inline-flex items-center gap-2 font-mono text-xs tabular-nums text-zinc-300 transition-colors hover:text-white"
                 >
-                  <Phone className="h-3.5 w-3.5 text-violet-400" />
+                  <Phone className="h-3.5 w-3.5 text-zinc-400" />
                   +91 9975811244
                 </a>
               </div>
@@ -869,13 +908,13 @@ export default function Portfolio() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={label}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-300 transition-all hover:border-violet-400/50 hover:text-white"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-300 transition-all hover:border-white/40 hover:text-white"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
                 ))}
-                <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[10px] text-zinc-500">
-                  <MapPin className="h-3.5 w-3.5 text-violet-400" /> Pune, Maharashtra
+                <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[10px] text-zinc-400">
+                  <MapPin className="h-3.5 w-3.5 text-zinc-300" /> Pune, Maharashtra, India
                 </span>
               </div>
             </div>
@@ -887,8 +926,8 @@ export default function Portfolio() {
               className="glass-card space-y-4 rounded-2xl p-6 sm:p-8"
             >
               <div className="flex items-center justify-between pb-1 font-mono text-[10px] tracking-[0.18em] text-zinc-400">
-                <span>01 / NEW CONNECTION</span>
-                <MessageCircle className="h-4 w-4 text-violet-400" />
+                <span>01 / DIRECT MESSAGE</span>
+                <MessageCircle className="h-4 w-4 text-zinc-300" />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -921,7 +960,7 @@ export default function Portfolio() {
                 <span>Subject</span>
                 <Input
                   name="subject"
-                  placeholder="What’s on your mind?"
+                  placeholder="Role or project details"
                   maxLength={150}
                   required
                   className="border-white/10 bg-[#121212]/80 text-white placeholder:text-zinc-500"
@@ -932,7 +971,7 @@ export default function Portfolio() {
                 <span>Your message</span>
                 <Textarea
                   name="message"
-                  placeholder="Tell me a little about what you’re working on..."
+                  placeholder="Share details about the role, team, or problem..."
                   maxLength={3000}
                   minLength={10}
                   rows={4}
@@ -962,29 +1001,41 @@ export default function Portfolio() {
 
       {/* Footer */}
       <footer className="border-t border-white/[0.08] bg-[#121212] py-12">
-        <div className="mx-auto w-[min(1180px,calc(100%-3rem))]">
+        <div className="mx-auto w-[min(1180px,calc(100%-2rem))] sm:w-[min(1180px,calc(100%-3rem))]">
           <div className="flex flex-col justify-between gap-8 pb-10 sm:flex-row sm:items-start">
             <div>
               <Wordmark footer />
               <p className="mt-3 text-xs leading-relaxed text-zinc-500">
-                Designed with curiosity. Built with purpose.
+                Pune, Maharashtra, India · AI Engineer · Forward Deployed Engineer · Software
+                Engineer
               </p>
             </div>
 
             <div className="flex flex-wrap gap-6 text-xs text-zinc-400">
-              {navItems.slice(0, 6).map(([label, id]) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    scrollToSection(id);
-                  }}
-                  className="transition-colors hover:text-white"
-                >
-                  {label}
-                </a>
-              ))}
+              <a
+                href="https://www.linkedin.com/in/devesh-ambekar-34b13b2a0/"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                LinkedIn (Devesh Ambekar)
+              </a>
+              <a
+                href="https://deveshambekar.in"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                deveshambekar.in
+              </a>
+              <a
+                href="https://deeprootstudios.in"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                deeprootstudios.in
+              </a>
             </div>
           </div>
 
@@ -1010,7 +1061,7 @@ export default function Portfolio() {
           size="icon"
           aria-label="Back to top"
           onClick={() => scrollToSection("home")}
-          className="fixed bottom-6 right-6 z-30 h-10 w-10 rounded-full border-white/15 bg-[#121212]/80 text-violet-300 shadow-lg backdrop-blur-md hover:border-violet-400/50 hover:bg-violet-500/20"
+          className="fixed bottom-6 right-6 z-30 h-10 w-10 rounded-full border-white/15 bg-[#121212]/85 text-zinc-200 shadow-lg backdrop-blur-md hover:border-white/40 hover:bg-white/10"
         >
           <ChevronUp size={18} />
         </Button>

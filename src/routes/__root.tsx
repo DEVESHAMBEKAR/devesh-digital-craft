@@ -81,18 +81,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Devesh Ambekar — Technology & Software" },
+      { title: "Devesh Suryakant Ambekar — Software & AI Engineering" },
       {
         name: "description",
         content:
-          "Portfolio of Devesh Ambekar, Computer Engineering student, software developer and entrepreneur.",
+          "Portfolio of Devesh Suryakant Ambekar, Computer Engineering undergraduate (9.3/10.0 CGPA) and Technical Project Lead at Deep Root Studios.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Devesh Ambekar — Technology & Software" },
+      { name: "author", content: "Devesh Suryakant Ambekar" },
+      { property: "og:title", content: "Devesh Suryakant Ambekar — Software & AI Engineering" },
       {
         property: "og:description",
         content:
-          "Portfolio of Devesh Ambekar, Computer Engineering student, software developer and entrepreneur.",
+          "Portfolio of Devesh Suryakant Ambekar, Computer Engineering undergraduate (9.3/10.0 CGPA) and Technical Project Lead at Deep Root Studios.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -4,6 +4,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { ScrollyCanvas } from "@/components/ScrollyCanvas";
 import { Projects } from "@/components/Projects";
 import { PointerEffects } from "@/components/PointerEffects";
+import Portfolio from "@/components/Portfolio";
 
 beforeAll(() => {
   (globalThis as Record<string, unknown>)["IS_REACT_ACT_ENVIRONMENT"] = true;
@@ -50,9 +51,10 @@ describe("Scrollytelling portfolio components", () => {
     document.body.appendChild(container);
     const root = createRoot(container);
     const onExploreWork = vi.fn();
+    const onContact = vi.fn();
 
     act(() => {
-      root.render(<ScrollyCanvas onExploreWork={onExploreWork} />);
+      root.render(<ScrollyCanvas onExploreWork={onExploreWork} onContact={onContact} />);
     });
 
     const section = container.querySelector("section#home");
@@ -65,24 +67,30 @@ describe("Scrollytelling portfolio components", () => {
     expect(canvas?.style.filter).toContain("brightness(96%)");
     expect(canvas?.style.filter).toContain("blur(0px)");
     expect(container.querySelector("video")).toBeNull();
-    expect(
-      container.querySelector('button[aria-label="Toggle frame color and blur filter"]'),
-    ).toBeNull();
 
     expect(requestedSrcs).toContain("/images/sequence/frame_000.webp");
 
-    expect(container.textContent).toMatch(/Devesh Ambekar/i);
-    expect(container.textContent).toMatch(/I build digital/i);
-    expect(container.textContent).toMatch(/Bridging design/i);
+    expect(container.textContent).toMatch(/Devesh Suryakant Ambekar/i);
+    expect(container.textContent).toMatch(/I build production/i);
+    expect(container.textContent).toMatch(/Client specs to/i);
 
-    const exploreBtn = Array.from(container.querySelectorAll("button")).find((btn) =>
-      btn.textContent?.includes("Explore Work"),
+    const viewProjectsBtn = Array.from(container.querySelectorAll("button")).find((btn) =>
+      btn.textContent?.includes("View Projects"),
     );
-    expect(exploreBtn).toBeDefined();
+    expect(viewProjectsBtn).toBeDefined();
     act(() => {
-      exploreBtn?.click();
+      viewProjectsBtn?.click();
     });
     expect(onExploreWork).toHaveBeenCalledTimes(1);
+
+    const contactBtn = Array.from(container.querySelectorAll("button")).find(
+      (btn) => btn.textContent?.trim() === "Contact",
+    );
+    expect(contactBtn).toBeDefined();
+    act(() => {
+      contactBtn?.click();
+    });
+    expect(onContact).toHaveBeenCalledTimes(1);
 
     act(() => {
       root.unmount();
@@ -91,7 +99,7 @@ describe("Scrollytelling portfolio components", () => {
     globalThis.Image = OriginalImage;
   });
 
-  it("renders the glass-morphism case studies grid and opens project details modal", () => {
+  it("renders filterable project cards and opens project details modal", () => {
     const container = document.createElement("div");
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -100,21 +108,64 @@ describe("Scrollytelling portfolio components", () => {
       root.render(<Projects />);
     });
 
-    expect(container.textContent).toContain("SHRAMSETU");
-    expect(container.textContent).toContain("DEEP ROOT STUDIOS");
-    expect(container.textContent).toContain("FARMBRIDGE");
-    expect(container.textContent).toContain("JHARKHAND TOURISM");
-    expect(container.textContent).toContain("THRIVESPHERE");
-    expect(container.textContent).toContain("deeprootstudios.vercel.app");
+    expect(container.textContent).toContain("Deep Root Studios");
+    expect(container.textContent).toContain("Shram Setu");
+    expect(container.textContent).toContain("JARVIS");
+    expect(container.textContent).toContain("FarmBridge");
+    expect(container.textContent).toContain("deeprootstudios.in");
+
+    const aiTab = Array.from(container.querySelectorAll('[role="tab"]')).find((el) =>
+      el.textContent?.includes("AI & Automation"),
+    ) as HTMLButtonElement | undefined;
+    expect(aiTab).toBeDefined();
+    act(() => {
+      aiTab?.click();
+    });
+    expect(container.textContent).toContain("JARVIS");
+    expect(container.textContent).not.toContain("FarmBridge");
+
+    const allTab = Array.from(container.querySelectorAll('[role="tab"]')).find((el) =>
+      el.textContent?.includes("All Projects"),
+    ) as HTMLButtonElement | undefined;
+    act(() => {
+      allTab?.click();
+    });
 
     const openBtn = container.querySelector(
-      'button[aria-label="Open SHRAMSETU case study"]',
+      'button[aria-label="Open Shram Setu case study"]',
     ) as HTMLButtonElement | null;
     expect(openBtn).not.toBeNull();
     act(() => {
       openBtn?.click();
     });
-    expect(document.body.textContent).toMatch(/Explainable FairMatch worker ranking/i);
+    expect(document.body.textContent).toMatch(/repository-based architecture/i);
+
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
+  });
+
+  it("aligns full portfolio content with updated resume without Co-Founder title", () => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(<Portfolio />);
+    });
+
+    const text = container.textContent ?? "";
+    expect(text).not.toMatch(/co-founder/i);
+    expect(text).toContain("Technical Project Lead – AI Data & Full-Stack Solutions");
+    expect(text).toContain("Rubicon");
+    expect(text).toContain("Paytm");
+    expect(text).toContain("Leadership & Business (FDE Edge)");
+    expect(text).toContain("Zenodo (09/11/2026)");
+    expect(text).not.toMatch(/service marketplaces\.?\s*@/i);
+    expect(text).not.toMatch(/Zenodo\s*\(09\/11\/2026\)\s*@/i);
+    expect(text).toContain("deveshambekar.in");
+    expect(text).toContain("deeprootstudios.in");
 
     act(() => {
       root.unmount();

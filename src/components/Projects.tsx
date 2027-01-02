@@ -7,10 +7,9 @@ import {
   ExternalLink,
   Github,
   Globe,
-  Layers,
+  Mic,
   Monitor,
   Smartphone,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,7 +21,6 @@ import {
 } from "@/components/ui/dialog";
 import { handleCardSpotlight } from "@/lib/spotlight";
 import shramsetuCover from "@/assets/projects/shramsetu-cover.jpg";
-import thrivesphereCover from "@/assets/projects/thrivesphere-cover-noir.png";
 import shramsetuHomeScreen from "@/assets/projects/screens/shramsetu-home.png";
 import shramsetuWorkersScreen from "@/assets/projects/screens/shramsetu-workers.png";
 import shramsetuAdminScreen from "@/assets/projects/screens/shramsetu-admin.png";
@@ -41,236 +39,149 @@ export interface LiveDeployment {
   tag: string;
 }
 
+type ProjectCategoryFilter = "all" | "fullstack" | "ai" | "mobile";
+
 export interface ProjectCaseStudy {
   id: string;
   number: string;
   name: string;
   role: string;
-  category: string;
+  subtitle: string;
   year: string;
   posterTag: string;
-  description: string;
-  details: string;
+  filterKeys: Exclude<ProjectCategoryFilter, "all">[];
+  bullets: string[];
   tags: string[];
-  highlights: string[];
   proof?: string;
-  featured?: boolean;
   repoUrl: string;
   liveDeployments?: LiveDeployment[];
   screens?: ScreenShot[];
 }
 
+const FILTER_TABS: { key: ProjectCategoryFilter; label: string }[] = [
+  { key: "all", label: "All Projects" },
+  { key: "fullstack", label: "Full-Stack & Cloud" },
+  { key: "ai", label: "AI & Automation" },
+  { key: "mobile", label: "Mobile & Product" },
+];
+
 const caseStudies: ProjectCaseStudy[] = [
   {
-    id: "shramsetu",
-    number: "01",
-    name: "SHRAMSETU",
-    role: "Software Developer",
-    category: "Cooperative Gig Worker Marketplace",
-    year: "05/2026 — Present",
-    posterTag: "MOBILE ECOSYSTEM · POSTER 01",
-    description:
-      "Multi-role cooperative marketplace connecting customers, verified skilled workers, and federation administrators with real-time booking sync and FairMatch AI.",
-    details:
-      "Integrated Supabase authentication, PostgreSQL database operations, storage, and Row-Level Security across customer, worker, and administrator modules. Built worker availability & job-status workflows using repository-based architecture, backed by our Zenodo-published FairMatch recommendation paper.",
-    tags: ["Flutter", "Dart", "Supabase", "PostgreSQL", "RLS", "FairMatch AI"],
-    highlights: [
-      "Multi-role customer, worker & admin modules",
-      "Supabase Auth, Storage & Row-Level Security",
-      "Real-time booking & job-status sync",
-      "Repository-based clean architecture",
-      "Explainable FairMatch worker ranking",
-      "Zenodo Research Publication (09/11/2026)",
-    ],
-    proof: "201 / 201 automated tests passed",
-    featured: true,
-    repoUrl: "https://github.com/DEVESHAMBEKAR/ShramSetu",
-    screens: [
-      { label: "Citizen Marketplace Home", src: shramsetuHomeScreen },
-      { label: "Verified Worker Discovery", src: shramsetuWorkersScreen },
-      { label: "Co-op Admin Console", src: shramsetuAdminScreen },
-    ],
-  },
-  {
     id: "drs",
-    number: "02",
-    name: "DEEP ROOT STUDIOS",
-    role: "Co-Founder & Full-Stack Engineer",
-    category: "AI Data Operations & Live Web Suite",
-    year: "06/2025 — Present",
-    posterTag: "LIVE DEPLOYMENTS · 3 VERCEL APPS",
-    description:
-      "Live production web suite spanning the Deep Root Studios agency site, Next.js 15 AI Operations Management Portal (CRM), and DRS E-Commerce storefront.",
-    details:
-      "Co-founded Deep Root Studios to deliver AI data collection, annotation, and automation workflows. Shipped three live Vercel deployments: the corporate portal (deeprootstudios.vercel.app), internal Next.js 15 + Supabase operations CRM (drs-crm-woad.vercel.app), and interactive Vite e-commerce showcase (drs-lilac.vercel.app).",
-    tags: ["Next.js 15", "React 19", "TypeScript", "Supabase", "Tailwind CSS"],
-    highlights: [
-      "Live AI data collection agency portal",
-      "Next.js 15 + Supabase AI Ops CRM",
-      "Dataset QA & client discovery workflows",
-      "E-commerce storefront with Vite & React",
+    number: "01",
+    name: "Deep Root Studios",
+    role: "Technical Project Lead & Full-Stack Developer",
+    subtitle: "Integrated Commerce Website & Internal CRM",
+    year: "07/2025 – Present",
+    posterTag: "LIVE PRODUCTION · VERCEL + SHOPIFY",
+    filterKeys: ["fullstack"],
+    bullets: [
+      "Deployed deeprootstudios.in on Vercel with background Shopify & Razorpay API integration for on-domain checkout and managed SEO via Google Search Console.",
+      "Built an internal CRM & operations tracker with formula-driven automation, email attribution, and validation rules for lead, contributor, and QA tracking.",
     ],
-    featured: false,
+    tags: ["Vercel", "Shopify API", "Razorpay", "CRM", "SEO"],
+    proof: "deeprootstudios.in · Live",
     repoUrl: "https://github.com/DEVESHAMBEKAR/deeprootstudios",
     liveDeployments: [
       {
-        label: "Deep Root Studios Portal",
-        url: "https://deeprootstudios.vercel.app",
-        tag: "LIVE · AGENCY",
+        label: "deeprootstudios.in",
+        url: "https://deeprootstudios.in",
+        tag: "LIVE · COMMERCE",
       },
       {
-        label: "DRS AI Ops CRM",
+        label: "DRS Internal CRM",
         url: "https://drs-crm-woad.vercel.app",
-        tag: "LIVE · NEXT 15",
-      },
-      {
-        label: "DRS Ambience Store",
-        url: "https://drs-lilac.vercel.app",
-        tag: "LIVE · E-COM",
+        tag: "LIVE · OPS CRM",
       },
     ],
   },
   {
-    id: "farmbridge",
-    number: "03",
-    name: "FARMBRIDGE",
-    role: "Project Owner / Product Architect",
-    category: "Smart Agricultural Marketplace",
-    year: "08/2025 — 11/2025",
-    posterTag: "MOBILE SCREENS · POSTER 03",
-    description:
-      "Digital agricultural marketplace connecting farmers with retail consumers and B2B bulk buyers through price negotiation, offer-counteroffer, and logistics flows.",
-    details:
-      "Designed separate retail and B2B purchasing workflows, product listing requirements, and dynamic offer-counteroffer negotiation. Architected navigation and state management with Flutter, Riverpod, and GoRouter alongside GPS logistics dispatch and Firebase backend rules.",
-    tags: ["Flutter", "Riverpod", "GoRouter", "Firebase", "B2B + Retail"],
-    highlights: [
-      "Dual Retail & B2B bulk buyer workflows",
-      "Price negotiation & counteroffer engine",
-      "Flutter + Riverpod + GoRouter architecture",
-      "Farmer verification & GPS logistics plan",
+    id: "shramsetu",
+    number: "02",
+    name: "Shram Setu",
+    role: "Software Developer",
+    subtitle: "Cooperative Gig Worker Marketplace",
+    year: "05/2026 – Present",
+    posterTag: "SUPABASE RLS · MULTI-ROLE APP",
+    filterKeys: ["fullstack", "ai", "mobile"],
+    bullets: [
+      "Built a multi-role marketplace using Supabase (Auth, Storage, Row-Level Security) with real-time booking sync across customer, worker, and admin modules.",
+      "Applied repository-based architecture to decouple UI components from backend availability and job-status workflows.",
     ],
-    repoUrl: "https://github.com/DEVESHAMBEKAR/FarmBridge",
+    tags: ["Supabase", "PostgreSQL", "RLS", "Repository Pattern"],
+    proof: "201 / 201 automated tests passed",
+    repoUrl: "https://github.com/DEVESHAMBEKAR/ShramSetu",
     screens: [
-      { label: "Fresh Produce Market", src: farmbridgeMarketScreen },
-      { label: "Farmer Revenue Dashboard", src: farmbridgeFarmerScreen },
-      { label: "Supply Chain Admin", src: farmbridgeAdminScreen },
+      { label: "Marketplace Home", src: shramsetuHomeScreen },
+      { label: "Worker Discovery", src: shramsetuWorkersScreen },
+      { label: "Admin Console", src: shramsetuAdminScreen },
     ],
   },
   {
-    id: "jharkhand",
-    number: "04",
-    name: "JHARKHAND TOURISM",
-    role: "Web Developer",
-    category: "AI-Powered Tourism Platform (SIH 2025)",
-    year: "10/2025 — 11/2025",
-    posterTag: "PWA + AR/VR POSTER · POSTER 04",
-    description:
-      "Modern React PWA and Firebase tourism ecosystem integrating AI itinerary planning, multilingual chatbot support, AR/VR previews, and blockchain marketplace.",
-    details:
-      "Built to promote sustainable, inclusive, data-driven tourism in Jharkhand. Features AI-assisted itinerary generation, multilingual traveler support, immersive AR/VR destination previews, verified guide & homestay blockchain commerce, and live tourism authority analytics dashboards.",
-    tags: ["React PWA", "Firebase", "AI Itinerary", "AR/VR", "Blockchain"],
-    highlights: [
-      "AI-powered personalized itinerary planner",
-      "Multilingual travel assistant chatbot",
-      "AR/VR destination preview experiences",
-      "Verified tribal craft & homestay market",
+    id: "jarvis",
+    number: "03",
+    name: "JARVIS",
+    role: "AI & Software Developer",
+    subtitle: "Voice-Based Home Automation System",
+    year: "10/2026 – 11/2026",
+    posterTag: "VOICE AI · INTENT PARSING",
+    filterKeys: ["ai"],
+    bullets: [
+      "Built a hands-free voice automation system using speech-to-text command recognition and intent parsing for low-latency device on/off control.",
+      "Designed modular voice-processing and control layers with real-time validation and error handling for easy appliance expansion.",
     ],
-    proof: "Smart India Hackathon 2025 Qualified",
+    tags: ["Voice AI", "Speech-to-Text", "Intent Parsing", "Automation"],
     repoUrl: "https://github.com/DEVESHAMBEKAR",
   },
   {
-    id: "thrivesphere",
-    number: "05",
-    name: "THRIVESPHERE",
-    role: "Full-Stack Developer",
-    category: "Mental Health & Wellness Web Platform",
-    year: "2025",
-    posterTag: "WELLNESS PLATFORM · POSTER 05",
-    description:
-      "Accessible web application centered on mental wellness, therapy discovery, and calm digital hygiene experiences.",
-    details:
-      "Built with responsive layouts, low-friction navigation, and soothing dark/editorial visual hierarchy to make mental health support resources easy to explore across desktop and mobile devices.",
-    tags: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS"],
-    highlights: [
-      "Low-cognitive-load editorial UI",
-      "Guided mindfulness & hygiene flows",
-      "Therapist & resource discovery UI",
-      "Responsive cross-device experience",
+    id: "farmbridge",
+    number: "04",
+    name: "FarmBridge",
+    role: "Project Owner / Product Architect",
+    subtitle: "Smart Agricultural Marketplace",
+    year: "08/2025 – 11/2025",
+    posterTag: "FLUTTER · RIVERPOD + GOROUTER",
+    filterKeys: ["mobile"],
+    bullets: [
+      "Designed retail and B2B workflows for product listings, bulk tenders, price negotiation, and GPS-tracked logistics dispatch.",
+      "Architected navigation and state management using Flutter, Riverpod, and GoRouter with farmer/admin verification flows.",
     ],
-    repoUrl: "https://github.com/DEVESHAMBEKAR/ThriveSphere",
+    tags: ["Flutter", "Riverpod", "GoRouter", "Product Architecture"],
+    repoUrl: "https://github.com/DEVESHAMBEKAR/FarmBridge",
+    screens: [
+      { label: "Produce Market", src: farmbridgeMarketScreen },
+      { label: "Farmer Dashboard", src: farmbridgeFarmerScreen },
+      { label: "Logistics Admin", src: farmbridgeAdminScreen },
+    ],
   },
 ];
 
 function PosterTemplateVisual({ project }: { project: ProjectCaseStudy }) {
-  // ShramSetu: Editorial cover + 3 real mobile UI screens fanned in a dark poster frame
-  if (project.id === "shramsetu" && project.screens) {
-    return (
-      <div className="relative h-full w-full overflow-hidden bg-[#0c0d12]">
-        <img
-          src={shramsetuCover}
-          width={1536}
-          height={1024}
-          loading="lazy"
-          alt="ShramSetu cooperative network backdrop"
-          className="h-full w-full object-cover opacity-35 transition-all duration-700 group-hover:scale-105 group-hover:opacity-45"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/40 to-[#121212]/70" />
-
-        {/* Fanned Mobile UI Screen Poster Showcase */}
-        <div className="absolute inset-0 flex items-center justify-center gap-3 px-4 pt-8 sm:gap-5">
-          {project.screens.map((screen, i) => (
-            <div
-              key={screen.label}
-              className={`relative w-[27%] max-w-[138px] overflow-hidden rounded-xl border border-white/20 bg-[#0b0b0f] shadow-[0_20px_50px_rgba(0,0,0,0.85)] ${
-                i === 0
-                  ? "fan-left"
-                  : i === 1
-                    ? "fan-center z-10 border-violet-400/45"
-                    : "fan-right"
-              }`}
-            >
-              <div className="aspect-[9/16] w-full overflow-hidden">
-                <img
-                  src={screen.src}
-                  alt={screen.label}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  // Deep Root Studios: Live Vercel Deployment Browser Poster Template
+  // Deep Root Studios: Geometric Monochrome Live Deployment Browser Poster
   if (project.id === "drs" && project.liveDeployments) {
     return (
-      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(167,139,250,0.18),transparent_60%),linear-gradient(145deg,#171720,#0e0e13)] p-4 pt-12">
-        <div className="relative flex-1 overflow-hidden rounded-xl border border-white/15 bg-[#121216] shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
-          {/* Mock Browser Header */}
+      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[linear-gradient(145deg,#18181b,#0e0e10)] p-4 pt-12">
+        <div className="relative flex-1 overflow-hidden rounded-xl border border-white/15 bg-[#121212] shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
           <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-3 py-2">
             <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-rose-400/70" />
-              <span className="h-2 w-2 rounded-full bg-amber-400/70" />
-              <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
+              <span className="h-2 w-2 rounded-full bg-zinc-600" />
+              <span className="h-2 w-2 rounded-full bg-zinc-500" />
+              <span className="h-2 w-2 rounded-full bg-zinc-400" />
             </div>
             <span className="truncate rounded-md bg-black/50 px-2.5 py-0.5 font-mono text-[8.5px] text-zinc-400">
-              deeprootstudios.vercel.app
+              deeprootstudios.in
             </span>
-            <span className="inline-flex items-center gap-1 font-mono text-[8px] text-emerald-400">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+            <span className="inline-flex items-center gap-1 font-mono text-[8px] text-zinc-200">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-zinc-100" />
               LIVE
             </span>
           </div>
 
-          {/* Poster Deployment Cards Inside Browser */}
           <div className="grid grid-cols-1 gap-2 p-3">
             {project.liveDeployments.map((dep) => (
               <div
                 key={dep.url}
-                className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-white/[0.025] px-3 py-2 transition-colors group-hover:border-violet-400/30"
+                className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.025] px-3 py-2.5 transition-colors group-hover:border-white/25"
               >
                 <div className="min-w-0">
                   <div className="truncate text-[11px] font-semibold text-white">{dep.label}</div>
@@ -278,31 +189,48 @@ function PosterTemplateVisual({ project }: { project: ProjectCaseStudy }) {
                     {dep.url.replace("https://", "")}
                   </div>
                 </div>
-                <span className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[7.5px] text-emerald-300">
+                <span className="shrink-0 rounded-full border border-white/15 bg-white/[0.06] px-2 py-0.5 font-mono text-[7.5px] text-zinc-200">
                   {dep.tag}
                 </span>
               </div>
             ))}
+            <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-[8px] text-zinc-400">
+              <div className="rounded border border-white/[0.06] bg-white/[0.02] px-2 py-1.5">
+                SHOPIFY API
+              </div>
+              <div className="rounded border border-white/[0.06] bg-white/[0.02] px-2 py-1.5">
+                RAZORPAY
+              </div>
+              <div className="rounded border border-white/[0.06] bg-white/[0.02] px-2 py-1.5">
+                CRM + SEO
+              </div>
+            </div>
           </div>
         </div>
       </div>
     );
   }
 
-  // FarmBridge: 3 real Flutter mobile UI screens in dark glass frames
-  if (project.id === "farmbridge" && project.screens) {
+  // Shram Setu: Monochrome backdrop + 3 fanned UI screens
+  if (project.id === "shramsetu" && project.screens) {
     return (
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_45%_25%,rgba(52,211,153,0.16),transparent_62%),linear-gradient(145deg,#131917,#0d0f0e)] px-4 pt-10">
-        <div className="flex w-full items-center justify-center gap-2.5 sm:gap-4">
+      <div className="relative h-full w-full overflow-hidden bg-[#0e0e11]">
+        <img
+          src={shramsetuCover}
+          width={1536}
+          height={1024}
+          loading="lazy"
+          alt="Shram Setu cooperative service network"
+          className="h-full w-full object-cover opacity-30 grayscale transition-all duration-700 group-hover:scale-105 group-hover:opacity-40"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/45 to-[#121212]/75" />
+
+        <div className="absolute inset-0 flex items-center justify-center gap-3 px-4 pt-8 sm:gap-5">
           {project.screens.map((screen, i) => (
             <div
               key={screen.label}
-              className={`relative w-[28%] max-w-[120px] overflow-hidden rounded-xl border border-white/15 bg-[#0a0c0b] shadow-[0_18px_45px_rgba(0,0,0,0.85)] ${
-                i === 0
-                  ? "fan-left opacity-90"
-                  : i === 1
-                    ? "fan-center z-10 border-emerald-400/40"
-                    : "fan-right opacity-90"
+              className={`relative w-[27%] max-w-[125px] overflow-hidden rounded-xl border border-white/20 bg-[#0b0b0d] shadow-[0_20px_50px_rgba(0,0,0,0.85)] ${
+                i === 0 ? "fan-left" : i === 1 ? "fan-center z-10 border-white/40" : "fan-right"
               }`}
             >
               <div className="aspect-[9/16] w-full overflow-hidden">
@@ -316,85 +244,105 @@ function PosterTemplateVisual({ project }: { project: ProjectCaseStudy }) {
             </div>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#121212] to-transparent" />
       </div>
     );
   }
 
-  // Jharkhand Tourism: Editorial PWA + AR/VR Poster Template
-  if (project.id === "jharkhand") {
+  // JARVIS: Minimalist Monochrome Geometric Voice AI Pipeline Poster
+  if (project.id === "jarvis") {
     return (
-      <div className="relative flex h-full w-full flex-col justify-end overflow-hidden bg-[radial-gradient(ellipse_at_60%_25%,rgba(245,158,11,0.2),transparent_60%),radial-gradient(ellipse_at_25%_80%,rgba(16,185,129,0.16),transparent_55%),linear-gradient(145deg,#181512,#0e0f12)] p-5 pt-14">
+      <div className="relative flex h-full w-full flex-col justify-end overflow-hidden bg-[radial-gradient(circle_at_50%_38%,rgba(255,255,255,0.08),transparent_62%),linear-gradient(145deg,#18181b,#0d0d0f)] p-5 pt-14">
         <svg
-          viewBox="0 0 400 220"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-55 transition-transform duration-700 group-hover:scale-105"
+          viewBox="0 0 400 200"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-70 transition-transform duration-700 group-hover:scale-105"
           aria-hidden="true"
         >
-          <path
-            d="M0,175 Q95,115 190,155 T400,120"
+          <circle
+            cx="200"
+            cy="92"
+            r="52"
             fill="none"
-            stroke="rgba(251,191,36,0.45)"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M0,195 Q120,145 230,175 T400,145"
-            fill="none"
-            stroke="rgba(52,211,153,0.38)"
-            strokeWidth="1.2"
+            stroke="rgba(255,255,255,0.12)"
+            strokeDasharray="4 4"
           />
           <circle
-            cx="290"
-            cy="75"
-            r="34"
-            fill="rgba(251,191,36,0.08)"
-            stroke="rgba(251,191,36,0.3)"
+            cx="200"
+            cy="92"
+            r="32"
+            fill="rgba(255,255,255,0.03)"
+            stroke="rgba(255,255,255,0.28)"
+          />
+          <path
+            d="M20,92 Q70,56 120,92 T200,92 T280,92 T380,92"
+            fill="none"
+            stroke="rgba(255,255,255,0.45)"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M20,92 Q85,125 145,92 T260,92 T380,92"
+            fill="none"
+            stroke="rgba(255,255,255,0.18)"
+            strokeWidth="1"
           />
         </svg>
 
-        <div className="relative z-10 grid grid-cols-2 gap-2">
-          {[
-            "AI Itinerary Planner",
-            "Multilingual Chatbot",
-            "AR/VR Previews",
-            "Blockchain Crafts",
-          ].map((feat) => (
-            <div
-              key={feat}
-              className="rounded-lg border border-white/10 bg-black/55 px-2.5 py-2 font-mono text-[9px] text-amber-100/90 backdrop-blur-md"
-            >
-              ✦ {feat}
-            </div>
-          ))}
+        <div className="relative z-10 flex items-center justify-between gap-2 rounded-xl border border-white/12 bg-black/70 px-3.5 py-2.5 font-mono text-[9.5px] text-zinc-200 backdrop-blur-md">
+          <span className="inline-flex items-center gap-2">
+            <Mic className="h-3.5 w-3.5 text-zinc-300" />
+            STT → INTENT → RELAY
+          </span>
+          <span className="text-zinc-400">LOW-LATENCY</span>
         </div>
       </div>
     );
   }
 
-  // ThriveSphere: Nano Banana dark glass cover
+  // FarmBridge: 3 real Flutter mobile UI screens
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#121212]">
-      <img
-        src={thrivesphereCover}
-        loading="lazy"
-        alt="ThriveSphere dark glass spheres and calming waveform visualization"
-        className="h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent" />
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_45%_25%,rgba(255,255,255,0.07),transparent_62%),linear-gradient(145deg,#161618,#0d0d0f)] px-4 pt-10">
+      <div className="flex w-full items-center justify-center gap-2.5 sm:gap-4">
+        {project.screens?.map((screen, i) => (
+          <div
+            key={screen.label}
+            className={`relative w-[28%] max-w-[120px] overflow-hidden rounded-xl border border-white/15 bg-[#0a0c0b] shadow-[0_18px_45px_rgba(0,0,0,0.85)] ${
+              i === 0
+                ? "fan-left opacity-90"
+                : i === 1
+                  ? "fan-center z-10 border-white/40"
+                  : "fan-right opacity-90"
+            }`}
+          >
+            <div className="aspect-[9/16] w-full overflow-hidden">
+              <img
+                src={screen.src}
+                alt={screen.label}
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#121212] to-transparent" />
     </div>
   );
 }
 
 export function Projects() {
+  const [activeFilter, setActiveFilter] = useState<ProjectCategoryFilter>("all");
   const [activeProject, setActiveProject] = useState<ProjectCaseStudy | null>(null);
   const [activeScreenIdx, setActiveScreenIdx] = useState(0);
   const [activeLiveIdx, setActiveLiveIdx] = useState(0);
-  const [modalTab, setModalTab] = useState<"posters" | "live">("posters");
+
+  const visibleProjects =
+    activeFilter === "all"
+      ? caseStudies
+      : caseStudies.filter((p) => p.filterKeys.includes(activeFilter));
 
   function openProject(project: ProjectCaseStudy) {
     setActiveProject(project);
     setActiveScreenIdx(0);
     setActiveLiveIdx(0);
-    setModalTab(project.liveDeployments ? "live" : "posters");
     history.replaceState(null, "", `#project-${project.id}`);
   }
 
@@ -418,11 +366,6 @@ export function Projects() {
       className="relative z-20 border-t border-white/[0.08] bg-[#121212] py-24 sm:py-32"
       aria-labelledby="projects-heading"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-violet-600/[0.06] blur-[120px]"
-      />
-
       <div className="relative mx-auto w-[min(1180px,calc(100%-2rem))] sm:w-[min(1180px,calc(100%-3rem))]">
         {/* Section Header */}
         <motion.div
@@ -430,115 +373,127 @@ export function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 flex flex-col justify-between gap-6 sm:mb-16 sm:flex-row sm:items-end"
+          className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end"
         >
           <div>
             <span className="inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.22em] text-zinc-400 uppercase">
-              <span className="h-px w-6 bg-violet-400" />
-              Project Posters &amp; Live Deployments · 2025—2026
+              <span className="h-px w-6 bg-zinc-400" />
+              Selected Work · 2025—2026
             </span>
             <h2
               id="projects-heading"
               className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl"
             >
-              Case <span className="text-violet-400">studies.</span>
+              Projects <span className="text-zinc-500">showcase.</span>
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">
-              Shipped platforms, mobile ecosystems, and live Vercel deployments — click any poster
-              card to inspect full UI screens or preview live production apps.
+              Production web deployments, multi-role Supabase systems, Voice AI automation, and
+              mobile architectures — filter by domain or inspect each build.
             </p>
           </div>
 
-          <span className="font-mono text-xs text-zinc-400">
-            01 <span className="text-zinc-600">/ 05</span>
+          <span className="font-mono text-xs tabular-nums text-zinc-400">
+            0{visibleProjects.length} <span className="text-zinc-600">/ 04</span>
           </span>
         </motion.div>
 
-        {/* Glass-Morphism Poster & Live Deployment Grid */}
+        {/* Filterable Tabs */}
+        <div
+          role="tablist"
+          aria-label="Filter projects by domain"
+          className="mb-10 flex flex-wrap items-center gap-2 border-b border-white/[0.08] pb-5"
+        >
+          {FILTER_TABS.map((tab) => {
+            const active = activeFilter === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveFilter(tab.key)}
+                className={`rounded-full border px-4 py-1.5 font-mono text-[10.5px] tracking-wider uppercase transition-all ${
+                  active
+                    ? "border-white bg-white font-semibold text-[#121212]"
+                    : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Geometric Monochrome Case Studies Grid */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {caseStudies.map((project, idx) => (
+          {visibleProjects.map((project) => (
             <motion.article
               key={project.id}
+              layout
               onMouseMove={handleCardSpotlight}
               whileTap={{ scale: 0.99 }}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className={`glass-card group flex flex-col overflow-hidden rounded-2xl hover:border-violet-400/35 hover:shadow-[0_24px_80px_-20px_rgba(139,92,246,0.22)] ${
-                project.featured ? "lg:col-span-2 lg:grid lg:grid-cols-[1.12fr_0.88fr]" : ""
-              }`}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="glass-card group flex flex-col overflow-hidden rounded-2xl hover:border-white/25"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/0 to-transparent transition-all duration-500 group-hover:via-violet-400/60"
-              />
-
-              {/* Poster Template Stage */}
+              {/* Visual Poster */}
               <button
                 type="button"
                 onClick={() => openProject(project)}
                 aria-label={`Open ${project.name} case study`}
-                className={`relative w-full overflow-hidden border-b border-white/[0.07] text-left focus-visible:outline-none lg:border-b-0 ${
-                  project.featured
-                    ? "aspect-[16/10] min-h-[290px] lg:h-full lg:border-r lg:border-white/[0.07]"
-                    : "aspect-[16/10] min-h-[240px]"
-                }`}
+                className="relative aspect-[16/10] min-h-[230px] w-full overflow-hidden border-b border-white/[0.08] text-left focus-visible:outline-none"
               >
                 <PosterTemplateVisual project={project} />
 
-                <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/65 px-3 py-1 font-mono text-[9px] tracking-[0.16em] text-zinc-200 backdrop-blur-md">
-                  {project.posterTag}
+                <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/70 px-3 py-1 font-mono text-[9px] tracking-[0.16em] text-zinc-200 backdrop-blur-md">
+                  {project.number} · {project.posterTag}
                 </div>
-
-                {project.featured && (
-                  <div className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-violet-400/40 bg-violet-950/70 px-3 py-1 font-mono text-[9px] tracking-[0.16em] text-violet-200 backdrop-blur-md">
-                    <Sparkles className="h-3 w-3 text-violet-300" />
-                    FEATURED BUILD
-                  </div>
-                )}
 
                 <span className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3 py-1.5 font-mono text-[9px] text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
                   {project.liveDeployments
                     ? "Live Preview"
                     : project.screens
                       ? "Inspect Screens"
-                      : "Open Poster"}
+                      : "Details"}
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </button>
 
-              {/* Card Details */}
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+              {/* Card Body */}
+              <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] tracking-[0.14em] text-violet-300/90 uppercase">
-                      {project.category} · {project.role}
+                    <span className="font-mono text-[10px] tracking-[0.12em] text-zinc-400 uppercase">
+                      {project.role}
                     </span>
-                    <span className="font-mono text-[10px] text-zinc-500">{project.year}</span>
+                    <span className="font-mono text-[10px] tabular-nums text-zinc-500">
+                      {project.year}
+                    </span>
                   </div>
 
-                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                      {project.name}
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                      {project.name} —{" "}
+                      <span className="font-medium text-zinc-300">{project.subtitle}</span>
                     </h3>
-                    {project.proof && (
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9px] ${
-                          project.id === "jharkhand"
-                            ? "border-amber-400/30 bg-amber-500/10 text-amber-300"
-                            : "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
-                        }`}
-                      >
-                        <Check className="h-3 w-3" />
-                        {project.proof}
-                      </span>
-                    )}
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                    {project.description}
-                  </p>
+                  {project.proof && (
+                    <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[9px] text-zinc-200">
+                      <Check className="h-3 w-3" />
+                      {project.proof}
+                    </span>
+                  )}
+
+                  <ul className="mt-3.5 space-y-2 text-xs leading-relaxed text-zinc-400 sm:text-[13px]">
+                    {project.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-zinc-400" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="mt-6">
@@ -562,7 +517,7 @@ export function Projects() {
                         className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 transition-colors hover:text-white"
                       >
                         <Github className="h-3.5 w-3.5" />
-                        Repo
+                        GitHub
                         <ExternalLink className="h-3 w-3 opacity-60" />
                       </a>
 
@@ -571,10 +526,10 @@ export function Projects() {
                           href={project.liveDeployments[0].url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300 transition-colors hover:text-emerald-200"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-200 transition-colors hover:text-white"
                         >
                           <Globe className="h-3.5 w-3.5" />
-                          Live Site
+                          deeprootstudios.in
                           <ExternalLink className="h-3 w-3 opacity-70" />
                         </a>
                       )}
@@ -583,13 +538,9 @@ export function Projects() {
                     <button
                       type="button"
                       onClick={() => openProject(project)}
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-violet-300 transition-colors hover:text-white"
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-white transition-colors hover:text-zinc-300"
                     >
-                      {project.liveDeployments
-                        ? "Live Preview & Details"
-                        : project.screens
-                          ? "UI Posters & Details"
-                          : "View Case Study"}
+                      Case Study
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -607,33 +558,25 @@ export function Projects() {
           if (!open) closeProject();
         }}
       >
-        <DialogContent className="project-dialog !w-[calc(100%-20px)] !max-w-none border-white/15 bg-[#141418]/98 p-4 text-zinc-100 backdrop-blur-2xl sm:!w-[min(860px,calc(100%-32px))] sm:p-6">
+        <DialogContent className="project-dialog !w-[calc(100%-20px)] !max-w-none border-white/15 bg-[#141416]/98 p-4 text-zinc-100 backdrop-blur-2xl sm:!w-[min(860px,calc(100%-32px))] sm:p-6">
           <DialogHeader>
-            <DialogDescription className="font-mono text-[10px] tracking-[0.18em] text-violet-300 uppercase">
-              {activeProject?.category} <span>·</span> {activeProject?.year}
+            <DialogDescription className="font-mono text-[10px] tracking-[0.18em] text-zinc-400 uppercase">
+              {activeProject?.role} <span>·</span> {activeProject?.year}
             </DialogDescription>
             <DialogTitle className="mt-1 flex flex-wrap items-center gap-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              {activeProject?.name}
-              {activeProject?.liveDeployments && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-normal text-emerald-300">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                  LIVE DEPLOYMENT
-                </span>
-              )}
+              {activeProject?.name} — {activeProject?.subtitle}
             </DialogTitle>
           </DialogHeader>
 
           {activeProject && (
             <div className="space-y-5">
-              {/* Interactive Poster / UI Screen / Live Deployment Viewer */}
               {(activeProject.screens || activeProject.liveDeployments) && (
                 <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0c0d11]">
-                  {/* Mode / Selector Header */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5">
                     {activeProject.screens && (
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="mr-1 inline-flex items-center gap-1 font-mono text-[9px] text-zinc-400">
-                          <Smartphone className="h-3 w-3 text-violet-300" /> UI SCREENS:
+                          <Smartphone className="h-3 w-3 text-zinc-300" /> UI SCREENS:
                         </span>
                         {activeProject.screens.map((scr, idx) => (
                           <button
@@ -642,7 +585,7 @@ export function Projects() {
                             onClick={() => setActiveScreenIdx(idx)}
                             className={`rounded-md px-2.5 py-1 font-mono text-[10px] transition-colors ${
                               activeScreenIdx === idx
-                                ? "bg-violet-500/25 text-white ring-1 ring-violet-400/50"
+                                ? "bg-white text-[#121212]"
                                 : "bg-white/[0.04] text-zinc-400 hover:text-white"
                             }`}
                           >
@@ -656,19 +599,16 @@ export function Projects() {
                       <div className="flex w-full flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="mr-1 inline-flex items-center gap-1 font-mono text-[9px] text-zinc-400">
-                            <Monitor className="h-3 w-3 text-emerald-300" /> LIVE APPS:
+                            <Monitor className="h-3 w-3 text-zinc-300" /> LIVE APPS:
                           </span>
                           {activeProject.liveDeployments.map((dep, idx) => (
                             <button
                               key={dep.url}
                               type="button"
-                              onClick={() => {
-                                setActiveLiveIdx(idx);
-                                setModalTab("live");
-                              }}
+                              onClick={() => setActiveLiveIdx(idx)}
                               className={`rounded-md px-2.5 py-1 font-mono text-[10px] transition-colors ${
-                                modalTab === "live" && activeLiveIdx === idx
-                                  ? "bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40"
+                                activeLiveIdx === idx
+                                  ? "bg-white text-[#121212]"
                                   : "bg-white/[0.04] text-zinc-400 hover:text-white"
                               }`}
                             >
@@ -682,7 +622,7 @@ export function Projects() {
                             href={activeProject.liveDeployments[activeLiveIdx].url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-300 hover:underline"
+                            className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-200 hover:underline"
                           >
                             Open Live Tab <ExternalLink className="h-3 w-3" />
                           </a>
@@ -691,9 +631,8 @@ export function Projects() {
                     )}
                   </div>
 
-                  {/* Viewport Content with Horizontal Drag/Swipe Gesture */}
                   {activeProject.screens && activeProject.screens[activeScreenIdx] && (
-                    <div className="relative flex max-h-[260px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(167,139,250,0.12),transparent_70%)] p-3 sm:max-h-[380px] sm:p-4">
+                    <div className="relative flex max-h-[260px] items-center justify-center overflow-hidden p-3 sm:max-h-[380px] sm:p-4">
                       <AnimatePresence mode="wait">
                         <motion.img
                           key={activeProject.screens[activeScreenIdx].src}
@@ -739,18 +678,14 @@ export function Projects() {
                 </div>
               )}
 
-              <p className="dialog-summary text-sm leading-relaxed text-zinc-300">
-                {activeProject.details}
-              </p>
-
-              <div className="dialog-highlights">
-                {activeProject.highlights.map((item) => (
-                  <span key={item}>
-                    <Check size={13} />
-                    {item}
-                  </span>
+              <ul className="space-y-2.5 text-sm leading-relaxed text-zinc-300">
+                {activeProject.bullets.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2.5">
+                    <Check size={14} className="mt-1 shrink-0 text-zinc-200" />
+                    <span>{bullet}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
               <div>
                 <div className="dialog-stack-label">BUILT WITH</div>
@@ -760,16 +695,6 @@ export function Projects() {
                   ))}
                 </div>
               </div>
-
-              {activeProject.proof && (
-                <div className="dialog-proof">
-                  <Layers size={16} />
-                  <span>
-                    <strong>{activeProject.proof}</strong>
-                  </span>
-                  <span>VERIFIED MILESTONE</span>
-                </div>
-              )}
 
               <div className="dialog-footer">
                 <div className="flex flex-wrap items-center gap-4">
@@ -786,7 +711,7 @@ export function Projects() {
                       href={activeProject.liveDeployments[activeLiveIdx].url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-emerald-300 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs text-zinc-200 hover:underline"
                     >
                       <Globe size={15} /> Visit Live Deployment <ArrowUpRight size={14} />
                     </a>

@@ -5,10 +5,24 @@ import Portfolio from "@/components/Portfolio";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Devesh Ambekar — Technology Enthusiast & Software Developer" },
-      { name: "description", content: "Devesh Ambekar is a Computer Engineering student, software developer and entrepreneur building practical digital products and AI-powered solutions in Pune." },
-      { property: "og:title", content: "Devesh Ambekar — Building Ideas Into Digital Reality" },
-      { property: "og:description", content: "Computer Engineering student, software developer and entrepreneur. Explore selected projects, skills and the journey behind the work." },
+      {
+        title:
+          "Devesh Suryakant Ambekar — AI Engineer, Forward Deployed Engineer & Software Engineer",
+      },
+      {
+        name: "description",
+        content:
+          "Computer Engineering undergraduate at SPPU (9.3/10.0 CGPA) and Technical Project Lead at Deep Root Studios, bridging full-stack software development, AI data pipelines, and client-facing solution delivery.",
+      },
+      {
+        property: "og:title",
+        content: "Devesh Suryakant Ambekar — AI, FDE & Software Engineering Portfolio",
+      },
+      {
+        property: "og:description",
+        content:
+          "Technical Project Lead at Deep Root Studios, published researcher in explainable AI recommendations, and full-stack builder across Python, C++, React.js, Flutter, Supabase, and AWS.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -17,5 +31,10 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  return <><Portfolio /><Toaster position="bottom-right" richColors /></>;
+  return (
+    <>
+      <Portfolio />
+      <Toaster position="bottom-right" richColors />
+    </>
+  );
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Download, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Download, Mail, Sparkles } from "lucide-react";
 import { handleCardSpotlight } from "@/lib/spotlight";
 
 interface OverlayProps {
@@ -8,6 +8,7 @@ interface OverlayProps {
   loadedCount: number;
   totalFrames: number;
   onExploreWork: () => void;
+  onContact?: (() => void) | undefined;
 }
 
 export function Overlay({
@@ -15,6 +16,7 @@ export function Overlay({
   loadedCount,
   totalFrames,
   onExploreWork,
+  onContact,
 }: OverlayProps) {
   const [frameNum, setFrameNum] = useState(0);
 
@@ -50,8 +52,8 @@ export function Overlay({
         className="mx-auto flex w-full max-w-7xl items-center justify-between pt-1 font-mono text-[9.5px] tracking-[0.2em] text-zinc-400 uppercase sm:pt-2 sm:text-[10px]"
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#121212]/65 px-2.5 py-1 backdrop-blur-md sm:px-3 sm:py-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-          Available for 2026
+          <span className="h-1.5 w-1.5 rounded-full bg-zinc-200 shadow-[0_0_8px_rgba(255,255,255,0.6)]" />
+          AI · FDE · SDE Roles
         </span>
 
         <span className="hidden items-center gap-2.5 rounded-full border border-white/10 bg-[#121212]/65 px-3.5 py-1.5 tabular-nums backdrop-blur-md sm:inline-flex">
@@ -69,47 +71,62 @@ export function Overlay({
         {/* Section 1: 0% Scroll — Left side on desktop, lower edge on mobile */}
         <motion.div
           style={{ opacity: s1Opacity, y: s1Y }}
-          className="absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl border border-white/10 bg-[#121212]/75 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-xl md:inset-x-auto md:bottom-auto md:left-0 md:mx-0 md:max-w-[350px] md:border-transparent md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none lg:max-w-[410px]"
+          className="absolute inset-x-0 bottom-7 mx-auto max-h-[54svh] w-full max-w-[440px] overflow-y-auto rounded-2xl border border-white/10 bg-[#121212]/80 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-xl md:inset-x-auto md:bottom-auto md:left-0 md:mx-0 md:max-h-none md:max-w-[355px] md:overflow-visible md:border-transparent md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none lg:max-w-[420px]"
         >
-          <span className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-black/60 px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] text-zinc-300 uppercase backdrop-blur-md sm:mb-3 sm:px-3 sm:text-[9.5px]">
-            <Sparkles className="h-3 w-3 text-violet-400" />
-            Pune, India · Creative Developer
+          <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-black/60 px-2.5 py-1 font-mono text-[9px] tracking-[0.16em] text-zinc-300 uppercase backdrop-blur-md sm:mb-3 sm:px-3 sm:text-[9.5px]">
+            <Sparkles className="h-3 w-3 text-zinc-300" />
+            Pune, Maharashtra · 9.3/10.0 CGPA
           </span>
-          <h1 className="text-[2rem] font-semibold leading-[1.02] tracking-[-0.045em] text-white drop-shadow-[0_8px_28px_rgba(0,0,0,0.9)] sm:text-5xl lg:text-[3.9rem] lg:leading-[0.98]">
-            Devesh <br />
-            Ambekar<span className="text-violet-400">.</span>
+          <h1 className="text-[1.7rem] font-semibold leading-[1.04] tracking-[-0.04em] text-white drop-shadow-[0_8px_28px_rgba(0,0,0,0.9)] sm:text-4xl lg:text-[3.1rem] lg:leading-[0.98]">
+            Devesh Suryakant <br />
+            Ambekar<span className="text-zinc-400">.</span>
           </h1>
-          <p className="mt-2 text-xs font-medium tracking-tight text-zinc-200 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] sm:mt-3 sm:text-lg">
-            Creative Developer &amp; Product Builder.
+          <p className="mt-2 text-[11px] font-medium leading-snug tracking-tight text-zinc-200 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] sm:mt-3 sm:text-sm">
+            Computer Engineering Undergraduate (9.3/10.0 CGPA) | Technical Project Lead at Deep Root
+            Studios
           </p>
-          <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-zinc-300/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:mt-2.5 sm:text-sm">
-            Transforming complex ideas into practical digital products, AI-powered applications, and
-            high-craft interfaces.
+          <p className="mt-2 text-[10.5px] leading-relaxed text-zinc-300/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-xs">
+            Computer Engineering undergraduate at SPPU (9.3/10.0 CGPA) and Technical Project Lead at
+            Deep Root Studios, bridging full-stack software development, AI data pipelines, and
+            client-facing solution delivery. Skilled in Python, C++, React.js, Flutter, Supabase,
+            and AWS; published researcher in explainable AI recommendations seeking AI Engineer,
+            Forward Deployed Engineer, or Software Engineer roles.
           </p>
 
-          <div className="pointer-events-auto mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3">
-            <motion.button
-              type="button"
-              onClick={onExploreWork}
-              whileHover={{ scale: 1.03, y: -1 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-semibold text-[#121212] shadow-[0_10px_30px_rgba(255,255,255,0.14)] transition-colors hover:bg-zinc-200 sm:px-5 sm:py-2.5 sm:text-xs"
-            >
-              Explore Work
-              <ArrowDownRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </motion.button>
+          <div className="pointer-events-auto mt-3.5 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-2.5">
             <motion.a
               href="/devesh-ambekar-resume.pdf"
               download="Devesh-Ambekar-Resume.pdf"
               whileHover={{ scale: 1.03, y: -1 }}
               whileTap={{ scale: 0.97 }}
               transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#121212]/70 px-4 py-2 text-[11px] font-medium text-zinc-200 backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/10 sm:px-5 sm:py-2.5 sm:text-xs"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[11px] font-semibold text-[#121212] shadow-[0_10px_30px_rgba(255,255,255,0.14)] transition-colors hover:bg-zinc-200 sm:px-4 sm:py-2 sm:text-xs"
             >
-              <Download className="h-3.5 w-3.5 text-violet-300" />
-              Résumé
+              <Download className="h-3.5 w-3.5" />
+              Download Resume
             </motion.a>
+            <motion.button
+              type="button"
+              onClick={onExploreWork}
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+              className="group inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#121212]/75 px-3.5 py-2 text-[11px] font-medium text-zinc-100 backdrop-blur-md transition-colors hover:border-white/35 hover:bg-white/10 sm:px-4 sm:py-2 sm:text-xs"
+            >
+              View Projects
+              <ArrowDownRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            </motion.button>
+            <motion.button
+              type="button"
+              onClick={onContact}
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#121212]/75 px-3.5 py-2 text-[11px] font-medium text-zinc-300 backdrop-blur-md transition-colors hover:border-white/35 hover:text-white sm:px-4 sm:py-2 sm:text-xs"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              Contact
+            </motion.button>
           </div>
         </motion.div>
 
@@ -117,24 +134,20 @@ export function Overlay({
         <motion.div
           style={{ opacity: s2Opacity, y: s2Y }}
           onMouseMove={handleCardSpotlight}
-          className="glass-card pointer-events-auto absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl p-4 shadow-[0_24px_80px_rgba(0,0,0,0.8)] md:inset-x-auto md:bottom-auto md:left-0 md:mx-0 md:max-w-[325px] md:p-6 lg:max-w-[365px]"
+          className="glass-card pointer-events-auto absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl p-4 shadow-[0_24px_80px_rgba(0,0,0,0.8)] md:inset-x-auto md:bottom-auto md:left-0 md:mx-0 md:max-w-[330px] md:p-6 lg:max-w-[375px]"
         >
-          <span className="font-mono text-[9.5px] tracking-[0.2em] text-amber-300/90 uppercase sm:text-[10px]">
-            01 · Product Craft &amp; Engineering
+          <span className="font-mono text-[9.5px] tracking-[0.2em] text-zinc-400 uppercase sm:text-[10px]">
+            01 · AI Pipelines &amp; Full-Stack Systems
           </span>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white sm:mt-2.5 sm:text-4xl sm:leading-[1.08]">
-            I build digital{" "}
-            <span className="bg-gradient-to-r from-violet-300 via-fuchsia-200 to-amber-200 bg-clip-text text-transparent">
-              experiences.
-            </span>
+            I build production <span className="text-zinc-400">software.</span>
           </h2>
           <p className="mt-2.5 text-xs leading-relaxed text-zinc-300 sm:mt-3 sm:text-sm">
-            From full-stack TypeScript &amp; React architecture to cross-platform Flutter apps
-            backed by Supabase and PostgreSQL — engineered with clarity, speed, and real-world
-            utility.
+            Bridging AI data collection, Voice AI automation, and multi-role Supabase/AWS
+            architectures with clean, testable React.js and Flutter interfaces.
           </p>
           <div className="mt-3.5 flex flex-wrap gap-1.5 sm:mt-4">
-            {["React & TypeScript", "Flutter & Dart", "Python & AI/ML", "Supabase"].map((tag) => (
+            {["Python & C++", "React.js & Flutter", "Supabase & AWS", "Voice AI"].map((tag) => (
               <span
                 key={tag}
                 className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[9px] text-zinc-300 sm:text-[9.5px]"
@@ -149,20 +162,17 @@ export function Overlay({
         <motion.div
           style={{ opacity: s3Opacity, y: s3Y }}
           onMouseMove={handleCardSpotlight}
-          className="glass-card pointer-events-auto absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl p-4 text-left shadow-[0_24px_80px_rgba(0,0,0,0.8)] md:inset-x-auto md:bottom-auto md:right-0 md:mx-0 md:max-w-[325px] md:p-6 md:text-right lg:max-w-[365px]"
+          className="glass-card pointer-events-auto absolute inset-x-0 bottom-9 mx-auto w-full max-w-[420px] rounded-2xl p-4 text-left shadow-[0_24px_80px_rgba(0,0,0,0.8)] md:inset-x-auto md:bottom-auto md:right-0 md:mx-0 md:max-w-[330px] md:p-6 md:text-right lg:max-w-[375px]"
         >
-          <span className="font-mono text-[9.5px] tracking-[0.2em] text-violet-300 uppercase sm:text-[10px]">
-            02 · Deep Root Studios &amp; Beyond
+          <span className="font-mono text-[9.5px] tracking-[0.2em] text-zinc-400 uppercase sm:text-[10px]">
+            02 · Deep Root Studios &amp; FDE Delivery
           </span>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white sm:mt-2.5 sm:text-4xl sm:leading-[1.08]">
-            Bridging design{" "}
-            <span className="bg-gradient-to-r from-amber-200 via-violet-300 to-indigo-300 bg-clip-text text-transparent">
-              and engineering.
-            </span>
+            Client specs to <span className="text-zinc-400">deployed systems.</span>
           </h2>
           <p className="mt-2.5 text-xs leading-relaxed text-zinc-300 sm:mt-3 sm:text-sm">
-            SPPU Computer Engineering (9.3 CGPA) &amp; Co-Founder at Deep Root Studios. Shipping
-            tested systems — from ShramSetu &amp; Jharkhand Tourism to live Vercel apps.
+            Technical Project Lead at Deep Root Studios and Zenodo-published FairMatch researcher —
+            delivering Vercel, Shopify, Razorpay, and CRM automation end to end.
           </p>
           <div className="mt-5 flex md:justify-end">
             <motion.button
@@ -171,9 +181,9 @@ export function Overlay({
               whileHover={{ scale: 1.03, y: -1 }}
               whileTap={{ scale: 0.97 }}
               transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
-              className="group inline-flex items-center gap-2 rounded-full border border-violet-400/35 bg-violet-500/15 px-4 py-2 font-mono text-[11px] tracking-wider text-violet-200 uppercase backdrop-blur-md transition-colors hover:border-violet-300/60 hover:bg-violet-500/25"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 font-mono text-[11px] tracking-wider text-white uppercase backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/15"
             >
-              View Case Studies
+              View Projects
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </motion.button>
           </div>
@@ -193,7 +203,7 @@ export function Overlay({
         >
           <span className="hidden sm:inline">Scroll to experience</span>
           <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-black/50 backdrop-blur-md">
-            <ArrowDown className="h-3.5 w-3.5 animate-bounce text-violet-300" />
+            <ArrowDown className="h-3.5 w-3.5 animate-bounce text-zinc-200" />
           </span>
         </motion.button>
       </div>
@@ -204,14 +214,14 @@ export function Overlay({
         aria-hidden="true"
         className="fixed right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 tabular-nums sm:flex"
       >
-        <span className="font-mono text-[9px] text-violet-300">
+        <span className="font-mono text-[9px] text-zinc-200">
           {String(frameNum).padStart(2, "0")}
         </span>
         <div className="relative flex h-28 w-3 items-center justify-center">
           <div className="relative h-full w-[2px] overflow-hidden rounded-full bg-white/10">
             <motion.div
               style={{ scaleY: progressScaleY, transformOrigin: "top" }}
-              className="h-full w-full bg-gradient-to-b from-amber-300 via-violet-400 to-indigo-400"
+              className="h-full w-full bg-gradient-to-b from-white via-zinc-300 to-zinc-500"
             />
           </div>
           <div className="pointer-events-none absolute inset-y-1 right-0 flex flex-col justify-between">

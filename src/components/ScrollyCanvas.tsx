@@ -12,9 +12,10 @@ function getFramePath(index: number): string {
 
 interface ScrollyCanvasProps {
   onExploreWork: () => void;
+  onContact?: () => void;
 }
 
-export function ScrollyCanvas({ onExploreWork }: ScrollyCanvasProps) {
+export function ScrollyCanvas({ onExploreWork, onContact }: ScrollyCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>(Array(TOTAL_FRAMES).fill(null));
@@ -225,6 +226,7 @@ export function ScrollyCanvas({ onExploreWork }: ScrollyCanvasProps) {
           loadedCount={loadedCount}
           totalFrames={TOTAL_FRAMES}
           onExploreWork={onExploreWork}
+          onContact={onContact}
         />
       </div>
     </section>
